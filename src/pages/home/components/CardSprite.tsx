@@ -65,6 +65,8 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
     <motion.div
       role="button"
       data-card-id={card.id}
+      data-card-mode={mode}
+      data-card-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : 0}
       aria-label={mode === 'field' ? `查看：${cardTitle(card)}` : `打出卡片：${cardTitle(card)}`}
       className={`absolute top-0 left-0 touch-none outline-none select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
@@ -93,7 +95,7 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
             style={
               {
                 transform: `perspective(700px) rotateX(${mode === 'hovered' ? tilt.rx : 0}deg) rotateY(${mode === 'hovered' ? tilt.ry : 0}deg)`,
-                // 給英雄卡卡圖做景深錯位用（-0.5～0.5）
+                // 給所有卡圖做微量視差用（-0.5～0.5）
                 '--tilt-x': mode === 'hovered' ? tilt.ry / 18 : 0,
                 '--tilt-y': mode === 'hovered' ? -tilt.rx / 16 : 0,
               } as CSSProperties

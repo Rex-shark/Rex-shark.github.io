@@ -314,139 +314,42 @@
   }
 }
 
-/* ───── 英雄卡會動的卡圖（HeroArt） ───── */
-/* 3:2 舞台：高度貼齊圖窗、寬度依比例、水平置中，所有圖層座標都以原圖比例計算 */
-.hero-stage {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 100%;
-  aspect-ratio: 3 / 2;
-  translate: -50% 0;
-  /* 泡泡用 cqh 依舞台高度飄 */
-  container-type: size;
-}
-.hero-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero-bg,
-.hero-mid,
-.hero-front {
-  transition: transform 0.15s ease-out;
-}
-/* 景深：背景往反方向、人物往同方向移，差距就是立體感；背景先放大一點，移動時不露邊 */
-.hero-bg {
-  object-fit: cover;
-  transform: translate(calc(var(--tilt-x, 0) * -8px), calc(var(--tilt-y, 0) * -6px)) scale(1.08);
-}
-.hero-mid {
-  transform: translate(calc(var(--tilt-x, 0) * -3px), calc(var(--tilt-y, 0) * -3px));
-}
-.hero-front {
-  transform: translate(calc(var(--tilt-x, 0) * 6px), calc(var(--tilt-y, 0) * 4px));
-}
-/* 呼吸＋微微擺動，支點在腳底 */
-.hero-body {
-  animation: hero-breathe 3.2s ease-in-out infinite;
-}
-@keyframes hero-breathe {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1, 1);
-  }
-  25% {
-    transform: rotate(-0.6deg) scale(1.006, 1.012);
-  }
-  50% {
-    transform: rotate(0deg) scale(1, 1.02);
-  }
-  75% {
-    transform: rotate(0.6deg) scale(1.006, 1.012);
-  }
-}
-/* 眨眼：閉眼那一小塊平常透明，每 4.6 秒閃一下（約 0.14 秒），邊緣羽化避免看到方框 */
-.hero-blink {
-  position: absolute;
-  opacity: 0;
-  mask-image: radial-gradient(closest-side, #000 70%, transparent);
-  animation: hero-blink 4.6s steps(1, end) infinite;
-}
-@keyframes hero-blink {
-  0%,
-  88% {
-    opacity: 0;
-  }
-  89%,
-  91% {
-    opacity: 1;
-  }
-  92%,
-  100% {
-    opacity: 0;
-  }
-}
-/* 手上卡牌的閃光：十字星一閃一閃 */
-.hero-sparkle {
-  position: absolute;
-  width: 14%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 8%, transparent 30%),
-    linear-gradient(90deg, transparent 46%, rgba(255, 250, 220, 0.9) 50%, transparent 54%),
-    linear-gradient(0deg, transparent 46%, rgba(255, 250, 220, 0.9) 50%, transparent 54%);
-  mask-image: radial-gradient(circle, #000 20%, transparent 70%);
-  mix-blend-mode: screen;
-  animation: hero-sparkle 2.4s ease-in-out infinite;
-}
-@keyframes hero-sparkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.4) rotate(0deg);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1) rotate(45deg);
-  }
-  70% {
-    opacity: 0;
-    transform: scale(0.6) rotate(90deg);
-  }
-}
-/* 背景泡泡由下往上飄 */
-.hero-bubble {
-  position: absolute;
-  bottom: -8%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 12%, rgba(190, 235, 255, 0.35) 40%, rgba(120, 200, 255, 0.15) 70%);
-  box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, 0.8);
-  animation: hero-bubble linear infinite;
-}
-@keyframes hero-bubble {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  50% {
-    transform: translate(4px, -60cqh);
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-3px, -115cqh);
-    opacity: 0;
-  }
+/* 直式卡圖下方銜接當前主題卡面，深淺模式都維持文字對比。 */
+.deck-root .card-art-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 54%,
+    color-mix(in srgb, var(--deck-face-b) 80%, transparent) 67%,
+    var(--deck-face-b) 82%
+  );
 }
 
+/* 所有 Chibi 卡圖共用微動：視差在外層，呼吸／微晃在內層，不帶動卡名。 */
+.deck-root .card-art-parallax {
+  width: 100%;
+  height: 100%;
+  transform: translate(calc(var(--tilt-x, 0) * -2px), calc(var(--tilt-y, 0) * -2px));
+  transition: transform 0.15s ease-out;
+}
+.deck-root .card-art-idle {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 60%;
+  /* 放大一點作為微晃餘量，避免露出圖窗底色。 */
+  animation: card-art-breathe var(--art-duration, 7s) ease-in-out var(--art-delay, 0s) infinite;
+}
+@keyframes card-art-breathe {
+  0%, 100% {
+    transform: translate(calc(var(--art-sway, 0.9px) * -0.35), 0) rotate(calc(var(--art-turn, 0.22deg) * -0.4)) scale(1.035);
+  }
+  50% {
+    transform: translate(var(--art-sway, 0.9px), -1.1px) rotate(var(--art-turn, 0.22deg)) scale(1.045);
+  }
+}
+.deck-root [data-card-mode='dragging'] .card-art-idle,
+.deck-root [data-card-hidden='true'] .card-art-idle {
+  animation-play-state: paused;
+}
 
 /* 手牌待機時輕輕浮動（每張錯開），滑鼠停留或拖曳時停止 */
 @keyframes card-bob {
@@ -465,11 +368,9 @@
 @media (prefers-reduced-motion: reduce) {
   .card-bob,
   .hero-glow,
-  .hero-shine,
-  .hero-body,
-  .hero-blink,
-  .hero-sparkle,
-  .hero-bubble {
+  .hero-shine {
     animation: none;
   }
+  .deck-root .card-art-idle { animation: none; transform: none; }
+  .deck-root .card-art-parallax { transform: none; transition: none; }
 }

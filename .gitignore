@@ -28,3 +28,7 @@ docs/claude-code-conversation.md
 *.njsproj
 *.sln
 *.sw?
+
+# 首頁卡圖的大型原稿（PNG、草稿、風格板、ZIP）只留本機；網站用的 WebP 在 src/pages/home/assets/cards/chibi/
+spec/home-card-art/**/*.png
+spec/home-card-art/**/*.zip

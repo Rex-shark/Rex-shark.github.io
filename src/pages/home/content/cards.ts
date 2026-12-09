@@ -1,48 +1,49 @@
 import { featuredProjects, profile, projects, type PrivateProject, type Project } from '@/data/profile'
 import { BRIEFS } from './briefs'
-import templatesArt from '../assets/cards/templates.webp'
-import threadsArt from '../assets/cards/threads-bot.webp'
-import chatroomArt from '../assets/cards/ai-chatroom.webp'
-import forgeArt from '../assets/cards/rpgmaker-character-forge.webp'
-import dramaArt from '../assets/cards/drama-3.webp'
-import fishingArt from '../assets/cards/fishing-work.webp'
-import petsArt from '../assets/cards/pokemon-agent-pets.webp'
-import vrmArt from '../assets/cards/vrm-chat-widget.webp'
-import codexForgeArt from '../assets/cards/codex-forge.webp'
+import templatesArt from '../assets/cards/chibi/templates.webp'
+import threadsArt from '../assets/cards/chibi/threads-bot.webp'
+import chatroomArt from '../assets/cards/chibi/ai-chatroom.webp'
+import forgeArt from '../assets/cards/chibi/rpgmaker-character-forge.webp'
+import dramaArt from '../assets/cards/chibi/drama-3.webp'
+import fishingArt from '../assets/cards/chibi/fishing-work.webp'
+import petsArt from '../assets/cards/chibi/pokemon-agent-pets.webp'
+import vrmArt from '../assets/cards/chibi/vrm-chat-widget.webp'
+import codexForgeArt from '../assets/cards/chibi/codex-forge.webp'
 
 export interface CardArt {
   image: string
 }
 
 export type CardData =
-  // 英雄卡的卡圖是會動的分層插畫（components/HeroArt.tsx），不用單張圖
+  // 英雄卡由 components/HeroArt.tsx 呈現直式 Chibi 原畫與微動效果
   | { kind: 'intro'; id: 'intro' }
   // 私人專案（PrivateProject）沒有 repo 連結，放大查看改標「私人專案」
   | ({ kind: 'project'; id: string; project: Project | PrivateProject } & CardArt)
 
 /**
- * 卡圖：依各卡內容畫的原創插畫（Codex image_gen 生成，原圖 1536×1024，縮成 768 寬再轉 WebP）。
+ * 卡圖：統一 Chibi 奇幻公會風格，5:7 直式構圖，下方預留卡名與說明；WebP 為 750×1050。
+ * 逐張以 image_gen 生成，方向依題材交錯；原稿與提示詞見 spec/home-card-art/production/。
  * 專案截圖不放卡面，留在簡易介紹與 showcase 頁。
  * 卡圖是裝飾（卡片本身的 aria-label 就是標題），所以不另寫 alt，畫面內容記在各行註解。
  */
 const ART: Record<string, CardArt> = {
-  // 服裝店試衣間裡，網頁造型的小角色換穿八種風格外衣，客戶拿著色票挑選，鯊魚帽設計師拿布尺量身
+  // 角色在右、朝左施法的換裝法師，替視窗盾牌切換外觀
   templates: { image: templatesArt },
-  // 深夜書桌旁的小機器人用網子撈起飛舞的報紙，經紡紗輪紡成發光絲線，變成社群貼文泡泡飄出窗外
+  // 朝左飛躍的機械信使，把新聞卷軸化為訊息紙鳥
   'threads-bot': { image: threadsArt },
-  // AI 夥伴 Lumi 和兩位朋友圍坐聊天，身後的布景從房間翻轉成海邊夏日祭典的夜晚
+  // 正面盤坐的 AI 公會夥伴，連結左右兩個隊友對話晶體
   'ai-chatroom': { image: chatroomArt },
-  // 魔法鍛造坊的鐵砧上，一個像素行走角色被敲出立繪、表情頭像與敵人戰鬥圖，小工匠拿放大鏡驗收
+  // 角色在左、朝右下落槌的素材鍛造師，敲出角色素材與兩種投影
   'rpgmaker-character-forge': { image: forgeArt },
-  // 劇場舞台中央的復古麥克風發出彩色聲波，四張不同情緒的面具與劇本紙頁在空中飛舞，旁邊是離線的筆電
+  // 正面偏左、仰頭歌唱的吟遊詩人，用麥克風法杖送出聲波
   'drama-3': { image: dramaArt },
-  // 辦公室裡上班族對著偽裝成編輯器、簡報、試算表的螢幕偷偷畫畫比賽，小惡魔評審舉著評分牌飄在上方
+  // 向右潛行又回頭看的玩家，用工作卷冊遮住遊戲控制器
   'fishing-work': { image: fishingArt },
-  // 辦公桌上浮著一座等角小島牧場，原創的圓滾滾小寵物頭上頂著不同顏色的狀態泡泡，光線連到後方的終端機視窗
+  // 正面迎向玩家的原創召喚獸，頭頂狀態球呈現 agent 工作狀態的隱喻
   'pokemon-agent-pets': { image: petsArt },
-  // 傍晚的書桌上，筆電裡的原創少女虛擬角色揮手說話，旁邊飄著表情小泡泡、聲波與音符，螢幕角落有縮小版的她探出頭，桌上有麥克風與熱茶
+  // 從右側視窗傳送門朝左跨出的虛擬角色，揮手並以聲波回應
   'vrm-chat-widget': { image: vrmArt },
-  // 紙板劇場箱裡大家把便條與草圖貼成一條時間軸，AI 小助手從影印紙裡探出身子展開流程圖，角落的小黑貓遞紙條給主持人
+  // 左側策士朝右操作原型圖板，把對話轉成可操作畫面
   'codex-forge': { image: codexForgeArt },
 }
 
