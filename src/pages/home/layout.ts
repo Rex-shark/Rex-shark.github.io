@@ -42,7 +42,7 @@ export function computeLayout(vw: number, vh: number): Layout {
   }
 }
 
-/* ───── 決鬥場地：我方 2 × 5 格 ───── */
+/* ───── 決鬥場地：我方 2 × 5 格，右下角那格是牌庫 ───── */
 
 export type ZoneKind = 'monster' | 'spell'
 
@@ -50,8 +50,11 @@ const COLS = 5
 /** 上排怪獸區、下排魔陷區；格子編號 = 列 × 5 + 欄 */
 export const ZONE_ROWS: ZoneKind[][] = [Array(COLS).fill('monster'), Array(COLS).fill('spell')]
 
-/** 點一下打出時依這個順序找空格：先怪獸區中間往外，再魔陷區 */
-export const PLAY_SLOTS = [2, 1, 3, 0, 4, 7, 6, 8, 5, 9]
+/** 牌庫佔右下角那一格（遊戲王的牌庫位置），不能放卡 */
+export const DECK_SLOT = 9
+
+/** 點一下打出時依這個順序找空格：先怪獸區中間往外，再魔陷區（不含牌庫格） */
+export const PLAY_SLOTS = [2, 1, 3, 0, 4, 7, 6, 8, 5]
 
 /** 卡片區格子的寬高比（直式卡） */
 const ZONE_RATIO = 0.7
@@ -69,11 +72,13 @@ export interface Mat {
   zoneH: number
   /** 每一格的中心點，索引同格子編號 */
   centers: { cx: number; cy: number }[]
+  /** 牌庫格（右下角）的中心點 */
+  deck: { cx: number; cy: number }
   /** 放在格子裡的卡片縮放比例（相對手牌卡寬） */
   cardScale: number
 }
 
-/** 場地尺寸與位置：依牌桌可用高度、畫面寬度（桌機扣掉兩側擺模型的空間）自動縮放 */
+/** 場地尺寸與位置：依牌桌可用高度、畫面寬度（桌機兩側留白）自動縮放 */
 export function computeMat(l: Layout, vw: number): Mat {
   const gap = l.narrow ? 8 : 12
   const pad = l.narrow ? 12 : 18
@@ -96,8 +101,14 @@ export function computeMat(l: Layout, vw: number): Mat {
       cy: top + pad + r * (h + gap) + h / 2,
     })),
   )
+  const deck = centers[DECK_SLOT]
   const cardScale = Math.min((w * 0.88) / l.cardW, (h * 0.88) / l.cardH)
-  return { left, top, width, height, gap, pad, zoneW: w, zoneH: h, centers, cardScale }
+  return { left, top, width, height, gap, pad, zoneW: w, zoneH: h, centers, deck, cardScale }
+}
+
+/** (x, y) 是否落在牌庫格上（四周放寬一點，比較好丟） */
+export function isOverDeck(mat: Mat, x: number, y: number) {
+  return Math.abs(x - mat.deck.cx) < mat.zoneW * 0.75 && Math.abs(y - mat.deck.cy) < mat.zoneH * 0.7
 }
 
 /** 離 (x, y) 最近的空格；taken 是已經有卡的格子（拖曳中那張卡自己的格子要先拿掉，算空） */

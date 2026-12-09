@@ -25,6 +25,8 @@ interface Props {
   onClose: () => void
   /** 收回手牌（同時關閉） */
   onReturn: () => void
+  /** 放回牌庫（同時關閉） */
+  onToDeck: () => void
 }
 
 /** 英雄卡的「詳細」是經典版首頁（完整自介、技能、聯絡） */
@@ -34,13 +36,13 @@ export const HERO_DETAIL = '/classic'
  * 點場上的卡：翻面放大成「簡易介紹」，一個畫面看完。
  * 完整內容不在這裡，按「看完整介紹」進 showcase 頁（英雄卡進經典版首頁）。
  */
-export default function BriefView({ card, no, vw, vh, narrow, from, onClose, onReturn }: Props) {
+export default function BriefView({ card, no, vw, vh, narrow, from, onClose, onReturn, onToDeck }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const hero = card.kind === 'intro'
 
   const w = narrow ? vw - 24 : Math.min(580, vw - 48)
   const start = { x: from.cx - vw / 2, y: from.cy - vh / 2, scale: from.w / w }
-  // 退場：預設縮回場地格；按「收回手牌」時 Home 透過 AnimatePresence 的 custom 給手牌位置
+  // 退場：預設縮回場地格；按「收回手牌」「放回牌庫」時 Home 透過 AnimatePresence 的 custom 給目的地
   const variants: Variants = {
     closed: (to: ExitTarget | null | undefined) => ({
       ...(to ? { x: to.cx - vw / 2, y: to.cy - vh / 2, scale: to.w / w, rotate: to.rotate } : start),
@@ -86,10 +88,17 @@ export default function BriefView({ card, no, vw, vh, narrow, from, onClose, onR
             <p className="min-w-0 flex-1 truncate text-base font-bold tracking-[-0.02em]">{cardTitle(card)}</p>
             <button
               type="button"
+              onClick={onToDeck}
+              className="soft-pill shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-deck-accent transition-shadow hover:shadow-[var(--raise-sm)] focus-visible:outline-2 focus-visible:outline-deck-accent active:shadow-[var(--press-sm)]"
+            >
+              {narrow ? '回牌庫' : '放回牌庫'}
+            </button>
+            <button
+              type="button"
               onClick={onReturn}
               className="soft-pill shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-deck-accent transition-shadow hover:shadow-[var(--raise-sm)] focus-visible:outline-2 focus-visible:outline-deck-accent active:shadow-[var(--press-sm)]"
             >
-              收回手牌
+              {narrow ? '回手牌' : '收回手牌'}
             </button>
             <button
               ref={closeRef}
@@ -98,7 +107,7 @@ export default function BriefView({ card, no, vw, vh, narrow, from, onClose, onR
               aria-label="關閉"
               className="soft-pill shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-shadow hover:shadow-[var(--raise-sm)] focus-visible:outline-2 focus-visible:outline-deck-accent active:shadow-[var(--press-sm)]"
             >
-              關閉 ✕
+              {narrow ? '✕' : '關閉 ✕'}
             </button>
           </header>
 

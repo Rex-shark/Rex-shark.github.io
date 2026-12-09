@@ -1,10 +1,11 @@
 import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion'
+import CardBack from './CardBack'
 import CardFace from './CardFace'
 import { FACE_W, type Pose } from '../layout'
 import { cardTitle, type CardData } from '../content/cards'
 
-export type CardMode = 'hand' | 'hovered' | 'dragging' | 'field'
+export type CardMode = 'hand' | 'hovered' | 'dragging' | 'field' | 'deck'
 
 interface Props {
   card: CardData
@@ -14,22 +15,26 @@ interface Props {
   mode: CardMode
   cardW: number
   cardH: number
-  /** 開場發牌的起點（畫面右下角外） */
+  /** 開場發牌的起點（牌庫） */
   dealFrom: { x: number; y: number }
   /** 開場發牌的延遲；發完後為 0 */
   delay: number
+  /** 開場發牌：從牌庫背面朝上飛出，一邊飛一邊翻成正面 */
+  dealFaceDown?: boolean
   onPointerDown: (e: PointerEvent<HTMLDivElement>) => void
   onHover: (on: boolean) => void
   /** 手牌：放上場；場上的卡：放大查看 */
   onPlay: () => void
   /** 場上的卡按 Delete / Backspace 收回手牌 */
   onReturn: () => void
+  /** 手牌按 Delete / Backspace 放回牌庫 */
+  onToDeck: () => void
   /** 放大查看中：場上的這張先藏起來，看起來像是它本身翻過去 */
   hidden?: boolean
 }
 
 /** 一張卡片的「位置層」：同一張卡在手牌、拖曳、牌桌之間移動時都是同一個元素，直接飛過去 */
-export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, dealFrom, delay, onPointerDown, onHover, onPlay, onReturn, hidden = false }: Props) {
+export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, dealFrom, delay, onPointerDown, onHover, onPlay, onReturn, onToDeck, dealFaceDown = false, hidden = false }: Props) {
   const x = useMotionValue(dealFrom.x)
   const y = useMotionValue(dealFrom.y)
   // 依水平速度擺動：拖著卡甩動時卡片會跟著傾斜，停下來回正
@@ -39,6 +44,19 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
 
   const dragging = mode === 'dragging'
+  // 在牌庫裡：背面朝上、疊在牌庫格上，飛到位後淡出（牌庫格由 DeckPile 畫）；不能點也不能 Tab 到
+  const inDeck = mode === 'deck'
+
+  // 剛從放大查看關掉時，等翻面動畫跑完才讓場上這張出現；其他情況（例如從牌庫抽出）馬上出現
+  const [seen, setSeen] = useState({ hidden, inDeck, revealDelay: 0 })
+  if (seen.hidden !== hidden || seen.inDeck !== inDeck) {
+    setSeen({ hidden, inDeck, revealDelay: seen.hidden && !hidden ? 0.25 : 0 })
+  }
+  const opacity = hidden
+    ? { duration: 0.08 }
+    : inDeck
+      ? { duration: 0.15, delay: 0.38 }
+      : { duration: 0.12, delay: seen.revealDelay }
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (mode !== 'hovered' || e.pointerType !== 'mouse') return
@@ -52,9 +70,10 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
       onPlay()
-    } else if (mode === 'field' && (e.key === 'Delete' || e.key === 'Backspace')) {
+    } else if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault()
-      onReturn()
+      if (mode === 'field') onReturn()
+      else onToDeck()
     }
   }
 
@@ -67,14 +86,14 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
       data-card-id={card.id}
       data-card-mode={mode}
       data-card-hidden={hidden || undefined}
-      tabIndex={hidden ? -1 : 0}
+      tabIndex={hidden || inDeck ? -1 : 0}
+      // 牌庫裡的卡用 inert（不是 aria-hidden）：焦點不會留在看不見的卡上，輔助技術也讀不到
+      inert={inDeck}
       aria-label={mode === 'field' ? `查看：${cardTitle(card)}` : `打出卡片：${cardTitle(card)}`}
-      className={`absolute top-0 left-0 touch-none outline-none select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      className={`absolute top-0 left-0 touch-none outline-none select-none ${inDeck ? 'pointer-events-none' : dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       style={{ x, y, width: cardW, height: cardH, zIndex: z }}
-      animate={{ x: pose.cx - cardW / 2, y: pose.cy - cardH / 2, rotate: pose.rotate, scale: pose.scale, opacity: hidden ? 0 : 1 }}
-      transition={
-        dragging ? { x: follow, y: follow, rotate: settle, scale: settle } : { ...settle, opacity: { duration: hidden ? 0.08 : 0.2, delay: hidden ? 0 : 0.25 } }
-      }
+      animate={{ x: pose.cx - cardW / 2, y: pose.cy - cardH / 2, rotate: pose.rotate, scale: pose.scale, opacity: hidden || inDeck ? 0 : 1 }}
+      transition={dragging ? { x: follow, y: follow, rotate: settle, scale: settle } : { ...settle, opacity }}
       onPointerDown={onPointerDown}
       onPointerEnter={(e) => e.pointerType === 'mouse' && onHover(true)}
       onPointerLeave={(e) => {
@@ -101,9 +120,25 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
               } as CSSProperties
             }
           >
-            <div style={{ transform: `scale(${cardW / FACE_W})`, transformOrigin: '0 0' }}>
-              <CardFace card={card} no={no} glow={mode === 'field' ? 'played' : 'playable'} />
-            </div>
+            {/* 翻牌：正面與卡背背對背，在牌庫裡轉成背面朝上；從牌庫抽出時一路翻回正面 */}
+            <motion.div
+              className="relative"
+              style={{ width: cardW, height: cardH, transformStyle: 'preserve-3d', transformPerspective: 900 }}
+              initial={{ rotateY: inDeck || dealFaceDown ? 180 : 0 }}
+              animate={{ rotateY: inDeck ? 180 : 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' as const, delay: delay + (dealFaceDown ? 0.15 : 0) }}
+            >
+              <div className="absolute inset-0 [backface-visibility:hidden]">
+                <div style={{ transform: `scale(${cardW / FACE_W})`, transformOrigin: '0 0' }}>
+                  <CardFace card={card} no={no} glow={mode === 'field' ? 'played' : 'playable'} animate={!hidden && !inDeck && !dragging} />
+                </div>
+              </div>
+              <div className="absolute inset-0 [backface-visibility:hidden]" style={{ transform: 'rotateY(180deg)' }}>
+                <div style={{ transform: `scale(${cardW / FACE_W})`, transformOrigin: '0 0' }}>
+                  <CardBack />
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </motion.div>

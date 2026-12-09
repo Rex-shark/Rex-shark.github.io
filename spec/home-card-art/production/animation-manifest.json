@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-09",
+  "tool": "built-in image_gen",
+  "size": [
+    750,
+    1050
+  ],
+  "encoding": "Original static WebP as full frame; generated eye/mouth region as second frame with 6px feathered alpha border; infinite loop",
+  "cards": [
+    {
+      "slug": "intro",
+      "region": [
+        300,
+        268,
+        202,
+        76
+      ],
+      "holdMs": 4200,
+      "motionMs": 160,
+      "prompt": "Use case: precise-object-edit. Asset type: second animation frame for a subtle blink in a game card. Input image is the EDIT TARGET. Return exactly the same full 5:7 portrait image, same canvas, framing, pixel-aligned character pose, background, props, colors and lighting. Change ONLY the two HUMAN brown eyes inside the shark hood: both are gently fully closed for a natural blink, curved dark eyelid strokes. Keep eyebrows, mouth, face shape and hair identical. Do NOT close or alter the decorative shark hood eyes. Do not move ANYTHING, no new details, no text, no reframing. This must cut directly against the input as an animation without camera jumps. Preserve the complete empty bottom area."
+    },
+    {
+      "slug": "templates",
+      "region": [
+        376,
+        244,
+        142,
+        94
+      ],
+      "holdMs": 4470,
+      "motionMs": 160
+    },
+    {
+      "slug": "threads-bot",
+      "region": [
+        314,
+        178,
+        150,
+        94
+      ],
+      "holdMs": 4740,
+      "motionMs": 160
+    },
+    {
+      "slug": "ai-chatroom",
+      "region": [
+        298,
+        306,
+        168,
+        64
+      ],
+      "holdMs": 5010,
+      "motionMs": 160
+    },
+    {
+      "slug": "rpgmaker-character-forge",
+      "region": [
+        298,
+        294,
+        150,
+        74
+      ],
+      "holdMs": 5280,
+      "motionMs": 160
+    },
+    {
+      "slug": "drama-3",
+      "region": [
+        286,
+        288,
+        76,
+        72
+      ],
+      "holdMs": 5550,
+      "motionMs": 380
+    },
+    {
+      "slug": "fishing-work",
+      "region": [
+        224,
+        222,
+        190,
+        96
+      ],
+      "holdMs": 5820,
+      "motionMs": 160
+    },
+    {
+      "slug": "pokemon-agent-pets",
+      "region": [
+        266,
+        232,
+        230,
+        94
+      ],
+      "holdMs": 6090,
+      "motionMs": 160
+    },
+    {
+      "slug": "vrm-chat-widget",
+      "region": [
+        230,
+        280,
+        142,
+        72
+      ],
+      "holdMs": 6360,
+      "motionMs": 160
+    },
+    {
+      "slug": "codex-forge",
+      "region": [
+        274,
+        270,
+        156,
+        94
+      ],
+      "holdMs": 6630,
+      "motionMs": 160
+    }
+  ]
+}

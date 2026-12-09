@@ -80,6 +80,18 @@ export const cards: CardData[] = [
   }),
 ]
 
+/** 起手手牌張數（英雄卡另外放在場上，不算在內） */
+export const OPENING_HAND_SIZE = 7
+
+/**
+ * 起手手牌：依牌組順序（上面的 deckWorks）取前 7 張專案卡，其餘留在牌庫，訪客點牌庫自己挑。
+ * 想換哪幾張起手，調整 deckWorks 的順序即可（牌組編號會跟著變）。
+ */
+export const OPENING_HAND: string[] = cards
+  .filter((c) => c.kind === 'project')
+  .slice(0, OPENING_HAND_SIZE)
+  .map((c) => c.id)
+
 export function cardTitle(card: CardData) {
   return card.kind === 'intro' ? profile.name : card.project.title
 }

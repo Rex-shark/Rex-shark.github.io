@@ -74,7 +74,8 @@
 /* 牌桌外框：佔滿一個畫面高、不捲動（只套在首頁，其他頁面照常捲動） */
 .deck-root {
   height: 100dvh;
-  overflow: hidden;
+  /* clip 不是捲動容器：鍵盤 Tab 到露出一半的手牌時，整張牌桌不會被捲上去 */
+  overflow: clip;
   background: var(--deck-surface);
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
   color: var(--deck-fg);
@@ -131,6 +132,37 @@
     0 0 0 2px var(--deck-accent),
     0 0 18px rgb(var(--accent-rgb) / 0.45);
 }
+/* 牌庫格：比場地格凹得更深，像放牌盒的槽 */
+.duel-zone.is-deck {
+  box-shadow:
+    var(--press),
+    inset 0 0 0 1.5px rgb(var(--accent-rgb) / 0.18);
+}
+.duel-zone.is-deck.is-open {
+  box-shadow:
+    var(--press),
+    0 0 0 2px rgb(var(--accent-rgb) / 0.35);
+}
+.duel-zone.is-deck.is-target {
+  box-shadow:
+    var(--press),
+    0 0 0 2px var(--deck-accent),
+    0 0 18px rgb(var(--accent-rgb) / 0.45);
+}
+/* 牌庫的剩餘張數：右下角的小圓章 */
+.deck-count {
+  background: var(--deck-accent);
+  color: var(--deck-on-accent);
+  box-shadow: var(--raise-xs);
+}
+/* 卡背：卡框和正面一樣，陰影淡一點 */
+.card-frame.card-back {
+  box-shadow:
+    var(--raise-xs),
+    inset 1.5px 1.5px 3px var(--deck-shade),
+    inset -1.5px -1.5px 3px var(--deck-shine);
+}
+
 /* 拖回手牌區時，手牌區亮起 */
 .hand-return {
   background: linear-gradient(0deg, rgb(var(--accent-rgb) / 0.16), transparent);
@@ -347,6 +379,7 @@
   }
 }
 .deck-root [data-card-mode='dragging'] .card-art-idle,
+.deck-root [data-card-mode='deck'] .card-art-idle,
 .deck-root [data-card-hidden='true'] .card-art-idle {
   animation-play-state: paused;
 }

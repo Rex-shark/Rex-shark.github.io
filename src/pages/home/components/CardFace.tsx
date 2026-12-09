@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { profile } from '@/data/profile'
 import { FACE_H, FACE_W } from '../layout'
 import HeroArt from './HeroArt'
+import CardArtImage from './CardArtImage'
 import { cardBadge, cardBrief, cardTitle, type CardData } from '../content/cards'
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
   /** 牌組編號（1 起算），顯示在左上角圓鈕 */
   no: number
   glow: 'playable' | 'played' | 'none'
+  animate?: boolean
 }
 
 /**
@@ -16,7 +18,7 @@ interface Props {
  * 5:7 直式插畫鋪滿卡面；角色在上方，卡名、說明與標籤疊在下方預留區。
  * 左上角是龍珠橘的圓鈕（羅馬數字編號／★）。英雄卡是粉彩光暈框、粉彩卡名條，人物會動。
  */
-export default function CardFace({ card, no, glow }: Props) {
+export default function CardFace({ card, no, glow, animate = true }: Props) {
   const hero = card.kind === 'intro'
   const tags = (hero ? profile.roles : card.project.tags).slice(0, 2)
 
@@ -40,17 +42,9 @@ export default function CardFace({ card, no, glow }: Props) {
         <div className="card-art-parallax">
           <div className="card-art-idle">
             {card.kind === 'intro' ? (
-              <HeroArt />
+              <HeroArt animate={animate} />
             ) : (
-              <img
-                src={card.image}
-                alt=""
-                draggable={false}
-                width={750}
-                height={1050}
-                // 5:7 素材與卡面接近；下方已預留文字安全區
-                className="h-full w-full object-cover"
-              />
+              <CardArtImage id={card.id} src={card.image} animate={animate} />
             )}
           </div>
         </div>
