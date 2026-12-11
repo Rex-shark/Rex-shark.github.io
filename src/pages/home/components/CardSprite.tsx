@@ -5,6 +5,9 @@ import CardFace from './CardFace'
 import { FACE_W, type Pose } from '../layout'
 import { cardTitle, type CardData } from '../content/cards'
 
+/** 正反翻面的時間（秒） */
+const FLIP_S = 0.5
+
 export type CardMode = 'hand' | 'hovered' | 'dragging' | 'field' | 'deck'
 
 interface Props {
@@ -55,7 +58,8 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
   const opacity = hidden
     ? { duration: 0.08 }
     : inDeck
-      ? { duration: 0.15, delay: 0.38 }
+      ? // 等翻面（FLIP_S）跑完、卡背落在牌庫疊上再淡出
+        { duration: 0.18, delay: FLIP_S + 0.12 }
       : { duration: 0.12, delay: seen.revealDelay }
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -79,6 +83,8 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
 
   const follow = { type: 'spring' as const, stiffness: 1400, damping: 70, mass: 0.35 }
   const settle = { type: 'spring' as const, stiffness: 240, damping: 24, delay }
+  // 回牌庫：飛行時間和翻面一樣長，卡片在空中邊飛邊翻，落到牌庫時剛好背面朝上
+  const toDeck = { duration: FLIP_S, ease: [0.4, 0, 0.2, 1] as const, delay }
 
   return (
     <motion.div
@@ -93,7 +99,7 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
       className={`absolute top-0 left-0 touch-none outline-none select-none ${inDeck ? 'pointer-events-none' : dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       style={{ x, y, width: cardW, height: cardH, zIndex: z }}
       animate={{ x: pose.cx - cardW / 2, y: pose.cy - cardH / 2, rotate: pose.rotate, scale: pose.scale, opacity: hidden || inDeck ? 0 : 1 }}
-      transition={dragging ? { x: follow, y: follow, rotate: settle, scale: settle } : { ...settle, opacity }}
+      transition={dragging ? { x: follow, y: follow, rotate: settle, scale: settle } : inDeck ? { ...toDeck, opacity } : { ...settle, opacity }}
       onPointerDown={onPointerDown}
       onPointerEnter={(e) => e.pointerType === 'mouse' && onHover(true)}
       onPointerLeave={(e) => {
@@ -126,7 +132,7 @@ export default function CardSprite({ card, no, pose, z, mode, cardW, cardH, deal
               style={{ width: cardW, height: cardH, transformStyle: 'preserve-3d', transformPerspective: 900 }}
               initial={{ rotateY: inDeck || dealFaceDown ? 180 : 0 }}
               animate={{ rotateY: inDeck ? 180 : 0 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' as const, delay: delay + (dealFaceDown ? 0.15 : 0) }}
+              transition={{ duration: FLIP_S, ease: 'easeInOut' as const, delay: delay + (dealFaceDown ? 0.15 : 0) }}
             >
               <div className="absolute inset-0 [backface-visibility:hidden]">
                 <div style={{ transform: `scale(${cardW / FACE_W})`, transformOrigin: '0 0' }}>

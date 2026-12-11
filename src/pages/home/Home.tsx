@@ -360,8 +360,9 @@ export default function Home() {
     }
     const i = hand.indexOf(card)
     if (i < 0) {
-      // 在牌庫：疊在牌庫格上，背面朝上（看不到，由 DeckPile 畫卡背疊）
-      return { pose: { ...mat.deck, rotate: 0, scale: mat.cardScale }, z: 6, mode: 'deck' }
+      // 在牌庫：疊在牌庫格上，背面朝上，翻完後淡出（之後由 DeckPile 畫卡背疊）。
+      // 層級要高過牌庫疊（z-8）與手牌，飛回去的翻面過程才不會被蓋住；淡出後 inert、看不到，不影響其他卡
+      return { pose: { ...mat.deck, rotate: 0, scale: mat.cardScale }, z: 100, mode: 'deck' }
     }
     const hovered = i === hoverIdx
     return {

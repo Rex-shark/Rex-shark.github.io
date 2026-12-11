@@ -3,6 +3,7 @@ import { profile } from '@/data/profile'
 import { FACE_H, FACE_W } from '../layout'
 import HeroArt from './HeroArt'
 import CardArtImage from './CardArtImage'
+import CardBadge from './CardBadge'
 import { cardBadge, cardBrief, cardTitle, type CardData } from '../content/cards'
 
 interface Props {
@@ -16,7 +17,7 @@ interface Props {
 /**
  * 卡面（柔和 UI）：固定以 FACE_W × FACE_H 繪製，外層再依實際卡寬等比縮放。
  * 5:7 直式插畫鋪滿卡面；角色在上方，卡名、說明與標籤疊在下方預留區。
- * 左上角是龍珠橘的圓鈕（羅馬數字編號／★）。英雄卡是粉彩光暈框、粉彩卡名條，人物會動。
+ * 左上角是六角紫水晶徽章（羅馬數字編號／★）。英雄卡是粉彩光暈框、粉彩卡名條，人物會動。
  */
 export default function CardFace({ card, no, glow, animate = true }: Props) {
   const hero = card.kind === 'intro'
@@ -77,13 +78,8 @@ export default function CardFace({ card, no, glow, animate = true }: Props) {
         ))}
       </div>
 
-      {/* 左上角圓鈕：龍珠橘，專案卡顯示羅馬數字編號，英雄卡是★ */}
-      <div
-        className="card-badge absolute -top-[12px] -left-[12px] z-10 grid h-[29px] w-[29px] place-items-center rounded-full text-[14px] font-extrabold tracking-[-0.02em]"
-        aria-hidden="true"
-      >
-        {cardBadge(no)}
-      </div>
+      {/* 左上角徽章：六角紫水晶，專案卡顯示羅馬數字編號，英雄卡是★ */}
+      <CardBadge glyph={cardBadge(no)} className="absolute -top-[14px] -left-[13px] z-10 h-[33px] w-[30px]" />
     </div>
   )
 }

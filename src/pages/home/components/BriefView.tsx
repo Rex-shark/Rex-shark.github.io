@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { motion, type Variants } from 'framer-motion'
 import { profile } from '@/data/profile'
 import { BRIEFS } from '../content/briefs'
+import CardBadge from './CardBadge'
 import { cardBadge, cardTitle, type CardData } from '../content/cards'
 import { GithubIcon, LockIcon } from '../content/icons'
 
@@ -82,9 +83,7 @@ export default function BriefView({ card, no, vw, vh, narrow, from, onClose, onR
           style={{ maxHeight: vh - (narrow ? 24 + 8 : 48 + 18) }}
         >
           <header className="relative z-10 flex h-14 shrink-0 items-center gap-3 pr-3 pl-3 shadow-[0_6px_14px_var(--header-shadow)]">
-            <span className={`card-badge grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${hero ? 'is-hero' : ''}`}>
-              {cardBadge(no)}
-            </span>
+            <CardBadge glyph={cardBadge(no)} className="h-[33px] w-[30px] shrink-0" />
             <p className="min-w-0 flex-1 truncate text-base font-bold tracking-[-0.02em]">{cardTitle(card)}</p>
             <button
               type="button"

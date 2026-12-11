@@ -295,18 +295,9 @@
     1.4px 1.4px 3px var(--well-dark),
     inset 0 0 0 0.8px rgba(255, 255, 255, 0.14);
 }
-/*
-  左上角圓鈕：龍珠的橘色（半透明感的亮橘球、左上高光、紅字），深淺色都一樣醒目。
-  專案卡是編號，英雄卡是★。放大查看的標頭與「主要功能」編號也共用。
-*/
+/* 卡片編號徽章（六角紫水晶，SVG 見 CardBadge.tsx）：只補投影，讓它浮在卡框上 */
 .card-badge {
-  background: radial-gradient(circle at 34% 30%, #fff6d6 0 9%, #ffc35a 24%, #f8921c 58%, #c95a00 100%);
-  color: #d4111f;
-  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
-  box-shadow:
-    2px 3px 6px rgba(0, 0, 0, 0.35),
-    inset -2px -3px 5px rgba(150, 50, 0, 0.35),
-    inset 0 0 0 1px rgba(255, 230, 170, 0.5);
+  filter: drop-shadow(1.5px 2.5px 2px rgba(0, 0, 0, 0.4));
 }
 
 /* 深淺切換開關：凹進去的軌道＋凸起的圓鈕 */
