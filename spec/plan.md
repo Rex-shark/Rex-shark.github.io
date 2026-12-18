@@ -258,6 +258,7 @@ public/
 - ⬜ 部署後用 [Open Graph Debugger](https://www.opengraph.xyz/) 驗證（需推 main 觸發 deploy）
 - ✅ 1200×630 專屬 OG 圖 `public/og.jpg` 取代 `/me.png`（2026-11-24；原始稿 `scripts/og-image.html`，headless Chrome 截圖後轉 JPG）
 - ✅ 門面修正（2026-11-24）：找不到頁面 `src/pages/NotFound.tsx`（`path="*"`，原本是空白畫面）；各頁專屬分頁標題（`src/lib/pageTitle.ts`，`/templates` 仍由範本頁自己設定；新增風格頁時要補 `STYLE_NAMES`）；頭像改用 512px WebP `/me.webp`（1.7 MB → 47 kB）；description、README、個人網站專案描述改成與牌桌首頁一致
+- ✅ 分頁圖示換成鯊魚 R 品牌標誌（Rex 2026-12-17 指示）：`public/favicon.ico`（16／32／48 px）、`favicon.svg`、`apple-touch-icon.png` 取自品牌素材 `REX-LOGO/web/shark-r/`，取代原本的卡通鯊魚帽；`index.html` 補 `.ico` 的 `<link>`
 
 #### Lv2 — 解 HashRouter SEO 問題 ✅（部署後驗證待辦）
 

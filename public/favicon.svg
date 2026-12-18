@@ -1,25 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <path d="M50 5 C 20 5, 5 30, 5 60 L 95 60 C 95 30, 80 5, 50 5 Z" fill="#4A90E2"/>
-  
-  <path d="M50 5 L 40 20 L 60 20 Z" fill="#357ABD"/>
-  
-  <circle cx="25" cy="30" r="6" fill="white"/>
-  <circle cx="25" cy="30" r="3" fill="#333"/>
-  
-  <circle cx="75" cy="30" r="6" fill="white"/>
-  <circle cx="75" cy="30" r="3" fill="#333"/>
-  
-  <ellipse cx="50" cy="65" rx="35" ry="25" fill="white"/>
-  
-  <ellipse cx="50" cy="68" rx="30" ry="20" fill="#FFD1A9"/>
-  
-  <circle cx="38" cy="68" r="3" fill="#333"/>
-  <circle cx="62" cy="68" r="3" fill="#333"/>
-  
-  <circle cx="32" cy="75" r="3" fill="#FFB6C1" opacity="0.7"/>
-  <circle cx="68" cy="75" r="3" fill="#FFB6C1" opacity="0.7"/>
-  
-  <polygon points="30,50 35,60 40,50" fill="white"/>
-  <polygon points="45,48 50,58 55,48" fill="white"/>
-  <polygon points="60,50 65,60 70,50" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" role="img" aria-label="Rex Shark">
+  <rect width="16" height="16" rx="3.5" fill="#081638"/>
+  <path fill="#FFFFFF" d="M2 1C4.5 1 7 1.8 9 3H10.4C14.7 3 15.5 8 11.5 10.3L14.8 14H10.4L7.8 11.1H6.3L5.3 14H1.8L2.7 11C6 9.3 8.1 11.6 12 9C10.3 9.5 9.4 8.7 7.4 8H10A1.25 1.25 0 0 0 10 5.5H6.3L6 7.6Q4 7.3 2.2 8.6C3 5.8 4 3.7 2 1Z"/>
+  <path fill="#00D8DE" d="M.7 11C4.8 5.9 7.2 9.9 11.6 9.5C7.3 11.6 5.7 8.6 .7 11Z"/>
 </svg>
