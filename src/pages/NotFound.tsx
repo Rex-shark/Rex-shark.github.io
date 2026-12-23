@@ -21,12 +21,6 @@ export default function NotFound() {
           <ArrowLeft className="size-4" aria-hidden="true" />
           回牌桌首頁
         </Link>
-        <Link
-          to="/classic"
-          className="inline-flex items-center rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8ab0ff]"
-        >
-          看經典版首頁
-        </Link>
       </div>
     </main>
   )

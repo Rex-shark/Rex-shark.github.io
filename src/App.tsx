@@ -59,6 +59,7 @@ const CodexForge = lazy(() => import('@/pages/projects/CodexForge'))
 const TemplatesHome = lazy(() => import('@/templates/viewer/TemplatesHome'))
 const TemplateViewer = lazy(() => import('@/templates/viewer/TemplateViewer'))
 
+const About = lazy(() => import('@/pages/about/About'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
 function App() {
@@ -69,7 +70,8 @@ function App() {
       <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* 經典版：原本的正式首頁（2026-11-17 首頁改為牌桌後轉為備份） */}
+        <Route path="/about" element={<About />} />
+        {/* 經典版：原本的正式首頁。2026-12-22 起站內不放連結，只留路由，之後再決定要不要刪 */}
         <Route path="/classic" element={<Finalist />} />
         <Route path="/gallery" element={<StyleGallery />} />
         <Route path="/styles/minimal-business" element={<MinimalBusiness />} />

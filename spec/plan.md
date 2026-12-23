@@ -32,7 +32,8 @@ Rex 的個人網站（`rex-shark.github.io`）。**首頁 `/` 是撲克牌桌**�
 
 ```
 /                                       → 首頁：撲克牌桌（src/pages/home/；2026-11-17 起）
-/classic                                → 經典版首頁（Finalist，原正式首頁）
+/about                                  → 自介頁（src/pages/about/About.tsx；英雄卡「看完整介紹」進入）
+/classic                                → 經典版首頁（Finalist，原正式首頁；2026-12-22 起站內不放連結）
 /gallery                                → 設計實驗室（StyleGallery，含 23 種設計實驗）
 /styles/<風格路由名>                     → 各風格首頁（23 種）
 /styles/finalist                        → 同經典版元件（向下相容，避免已分享連結失效）
@@ -118,7 +119,7 @@ public/
 
 | 專案 | 卡片描述 | 點擊行為 | Showcase 頁 | 狀態 |
 |------|----------|----------|-------------|------|
-| **個人網站** | 個人網站（即本站）：首頁是可以玩的撲克牌桌，另收錄經典版首頁與 23 種設計風格實驗。 | 直連 `/gallery` 觀賞其他 23 種風格 | 不做（網站本身即作品） | ✅ 完成 |
+| **個人網站** | 個人網站（即本站）：首頁是可以玩的撲克牌桌，另收錄 23 種設計風格實驗。 | 直連 `/gallery` 觀賞其他 23 種風格 | 不做（網站本身即作品） | ✅ 完成 |
 | **ThreadsBot** | 本地 LLM 自動爬新聞、改寫成 Threads 貼文，Spring Boot 3 + Spring AI + Ollama，零 API 成本。 | 進入 `/projects/threads-bot` | ✅ 已有 | ✅ 完成 |
 | **ai-chatroom** | 真人與 AI 夥伴 Lumi 🐾 同房即時聊天，AI 以群組成員身分自主判斷回應或沉默，還會自己換場並生成背景圖。 | 進入 `/projects/ai-chatroom` | ✅ 已有 | ✅ 完成 |
 | **RPG Maker Character Forge** | 一張行走圖生出整套 RPG Maker 角色素材（立繪 / 16 表情 face / 敵人戰鬥圖），Codex Agent + ComfyUI。 | 進入 `/projects/rpgmaker-character-forge` | ✅ 已有 | ✅ 完成 |
@@ -639,6 +640,19 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
   - ✅ 圖片（2026-11-18，Rex 決定用 Codex 生成）：12 件商品 × 3 張（主圖／細節／情境）＋品牌主視覺＋森林盒子開箱＋6 間門市，共 44 張，畫面皆不含文字；WebP 放 `public/templates/img/`（約 3.8 MB，頁面 lazy 載入），`TplImage` 的 `IMAGE_SOURCES` 對照表接上，沒有的鍵仍退回佔位圖。清單與提示詞重點見 [spec/templates/images.md](templates/images.md)。4 個版型實測：圖片全部載入、無佔位圖殘留
   - ✅ 變體風格名稱的數字改羅馬數字（2026-11-24，Rex 指示）：「玻璃態 2」「企業專業 2」→「玻璃態 Ⅱ」「企業專業 Ⅱ」（風格檔 `name`、DESIGN.md、README）；slug `glass2`／`enterprise2` 與網址參數不變
   - ✅ commit（2026-11-24，Rex 指示；與牌桌「UI 設計試衣間」卡一起進版控，push 由 Rex 執行）
+
+### 🙋 自介頁取代經典版 🔄（2026-12-22 開始）
+
+- ✅ 經典版下架連結（Rex 2026-12-22 指示）：移除英雄卡、404 頁、sitemap 的連結與 README 介紹；程式碼與 `/classic`、`/styles/finalist` 路由保留，之後再決定要不要刪
+- 🔄 自介頁 `/about`（2026-12-23）：第一版沿用牌桌角色圖，Rex 看過後要求正式、工程師簡潔、不要遊戲風；第二版改成白底午夜藍的履歷式版面（鯊魚 R 標誌、三個職稱與技能、學歷、聯絡），不放角色圖；代表專案區塊依 Rex 指示移除，專案只在牌桌展示
+- ✅ 自介頁的技能區改成打磚塊（2026-12-23，Rex 指示）：技能是磚塊、職稱是打不掉的牆、三顆球是 Claude／ChatGPT／Gemini，象徵 AI 慢慢取代技能
+  - `src/pages/about/`：`SkillBreakout.tsx`（畫面）、`breakout.ts`（引擎，直接移動 DOM）、`aiMarks.ts`（標誌圖形）
+  - 捲到才開始，約一分鐘消完，打光後球繼續彈、按「重來」才重新排磚；沒人操作時底板自動接球，滑鼠／觸控／左右鍵可接手；可暫停、重來；減少動態時不自動開始；磚塊文字留在 `dl`，螢幕閱讀器讀得到
+- ✅ 新增職稱「AI 應用工程師」（Rex 2026-12-23 指示）：`info.md`、`profile.ts` 的 `roles`；`title`／`titleEn`、分頁標題、分享圖仍是兩個職稱
+- ✅ 自介頁補內容（2026-12-23）：欄位參考 LinkedIn 個人檔案（[Jason 學長的文章](https://jason-career.com/linkedin/)）；加上「關於」（年資、產業、目標）與「學歷」，資料寫進 `info.md`／`profile.ts`。Rex 決定先不放工作經歷與成果；選填欄位見 [spec/about.md](about.md)
+- ✅ 大頭照換成 Rex 的正式照片 `/photo.webp`（2026-12-23，裁頭肩 512×512、已去除拍攝資訊）；其他頁面仍用鯊魚頭像 `/me.webp`
+- ⬜ 決定好文分享的去處（目前只在經典版顯示，站內已無入口）
+- ⬜ 決定設計實驗室 `/gallery` 的入口（原本從經典版導覽列進入）
 
 ### 其他待辦
 

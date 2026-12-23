@@ -30,12 +30,9 @@ interface Props {
   onToDeck: () => void
 }
 
-/** 英雄卡的「詳細」是經典版首頁（完整自介、技能、聯絡） */
-export const HERO_DETAIL = '/classic'
-
 /**
  * 點場上的卡：翻面放大成「簡易介紹」，一個畫面看完。
- * 完整內容不在這裡，按「看完整介紹」進 showcase 頁（英雄卡進經典版首頁）。
+ * 完整內容不在這裡，按「看完整介紹」進 showcase 頁（英雄卡進自介頁 /about）。
  */
 export default function BriefView({ card, no, vw, vh, narrow, from, onClose, onReturn, onToDeck }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -168,7 +165,7 @@ function HeroBrief() {
       </dl>
 
       <Actions>
-        <DetailLink to={HERO_DETAIL}>看完整自介、技能（經典版）</DetailLink>
+        <DetailLink to="/about">看完整介紹</DetailLink>
       </Actions>
     </>
   )

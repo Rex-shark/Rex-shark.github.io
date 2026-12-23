@@ -34,6 +34,7 @@ const STYLE_NAMES: Record<string, string> = {
 
 const STATIC_TITLES: Record<string, string> = {
   '/': SITE_TITLE,
+  '/about': '關於 Rex',
   '/classic': `經典版首頁｜${SUFFIX}`,
   '/styles/finalist': `經典版首頁｜${SUFFIX}`,
   '/gallery': `設計實驗室｜${SUFFIX}`,

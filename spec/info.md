@@ -11,6 +11,7 @@
 - **GitHub**：[Rex-shark](https://github.com/Rex-shark)
 - **Email**：rexrex10050@gmail.com
 - **頭像路徑**：`/me.webp`（512×512；原圖 `/me.png` 保留，不在頁面上載入）
+- **正式大頭照**：`/photo.webp`（512×512，只用在自介頁 `/about`）
 - **所在地**：Taiwan
 
 ---
@@ -18,14 +19,30 @@
 ## 身份 / 職位
 
 - Java 全端工程師
+- AI 應用工程師
 - 系統分析師
+
+**一句話介紹**（自介頁開場，Rex 2026-12-23 選定）：系統分析 × 全端開發 × AI 應用
 
 **自介**（與正式首頁 Hero 一致）：
 
 > 從後端核心架構到前端使用者體驗，為複雜需求提供優雅的系統解決方案。
 > 目前專注於 Agentic Engineering，探索 AI Agent 在軟體工程中的無限可能。
 
-（目前職位、年資 — 待補）
+**年資**：7 年
+
+**待過的產業**：軟體與數位行銷產業
+
+**接下來想做的事**：親身參與這個偉大的 AI 時代
+
+**學歷**（期間待補）
+
+| 學校 | 科系 |
+|---|---|
+| 東海大學 | 資訊工程系 碩士、學士 |
+| 明道中學 | 資訊技術學程 |
+
+> 2026-12-23 確認：網站與 repo 先**不放**工作經歷。
 
 > 不使用技能熟練度百分比 / 等級自評；不顯示 GitHub stars、followers 等數字。
 
@@ -77,7 +94,7 @@
 
 | 專案 | 一句描述 | tags | Repo | 站內路由 |
 |---|---|---|---|---|
-| 個人網站 | 個人網站（即本站）：首頁是可以玩的撲克牌桌，另收錄經典版首頁與 23 種設計風格實驗。 | React / TypeScript / Tailwind CSS | [Rex-shark.github.io](https://github.com/Rex-shark/Rex-shark.github.io) | `/gallery` |
+| 個人網站 | 個人網站（即本站）：首頁是可以玩的撲克牌桌，另收錄 23 種設計風格實驗。 | React / TypeScript / Tailwind CSS | [Rex-shark.github.io](https://github.com/Rex-shark/Rex-shark.github.io) | `/gallery` |
 | ThreadsBot | 本地 LLM 自動爬新聞、改寫成 Threads 貼文。Spring Boot 3 + Spring AI + Ollama，零 API 成本。 | Java / Spring AI / Ollama | [ThreadsBot](https://github.com/Rex-shark/ThreadsBot) | `/projects/threads-bot` |
 | ai-chatroom | 真人與 AI 夥伴 Lumi 同房即時聊天，AI 以群組成員身分自主判斷回應或沉默，還會自己換場並生成背景圖。 | Spring AI / WebSocket / React 19 | [ai-chatroom](https://github.com/Rex-shark/ai-chatroom) | `/projects/ai-chatroom` |
 | RPG Maker Character Forge | 一張行走圖生出整套 RPG Maker 角色素材（立繪 / 16 表情 face / 敵人戰鬥圖）。 | Python / ComfyUI / Codex Agent | [rpgmaker-character-forge](https://github.com/Rex-shark/rpgmaker-character-forge) | `/projects/rpgmaker-character-forge` |
