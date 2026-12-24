@@ -92,8 +92,24 @@ export const OPENING_HAND: string[] = cards
   .slice(0, OPENING_HAND_SIZE)
   .map((c) => c.id)
 
+/**
+ * 牌桌上的卡名（Rex 2026-12-24 選定）：讓外人一眼看懂在做什麼，卡名條約放得下 9 個中文字。
+ * 只用在牌桌；簡易介紹會另外標出專案原名，專案頁與 GitHub 一律用原名（profile.ts 的 title）。
+ */
+const CARD_NAMES: Record<string, string> = {
+  'threads-bot': 'AI 自動小編',
+  'ai-chatroom': 'AI 群聊夥伴',
+  'rpgmaker-character-forge': 'RPG 角色鍛造所',
+  'drama-3': 'AI 配音工作台',
+  'fishing-work': '上班摸魚遊戲廳',
+  'pokemon-agent-pets': '寶可夢 Agent 牧場',
+  'vrm-chat-widget': '3D 虛擬聊天夥伴',
+  'codex-forge': 'AI 需求顧問',
+}
+
+/** 沒有另取卡名的（設計範本）用原名 */
 export function cardTitle(card: CardData) {
-  return card.kind === 'intro' ? profile.name : card.project.title
+  return card.kind === 'intro' ? profile.name : (CARD_NAMES[card.id] ?? card.project.title)
 }
 
 /**

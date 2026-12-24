@@ -641,6 +641,9 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
   - ✅ 變體風格名稱的數字改羅馬數字（2026-11-24，Rex 指示）：「玻璃態 2」「企業專業 2」→「玻璃態 Ⅱ」「企業專業 Ⅱ」（風格檔 `name`、DESIGN.md、README）；slug `glass2`／`enterprise2` 與網址參數不變
   - ✅ commit（2026-11-24，Rex 指示；與牌桌「UI 設計試衣間」卡一起進版控，push 由 Rex 執行）
 
+- ✅ 牌桌專案卡改用中文卡名（2026-12-24，Rex 選定）：AI 自動小編（ThreadsBot）、AI 群聊夥伴（ai-chatroom）、RPG 角色鍛造所（RPG Maker Character Forge）、AI 配音工作台（Drama 3 TTS 工作台）、上班摸魚遊戲廳（fishing-work）、寶可夢 Agent 牧場（寶可夢牧場 Agent）、3D 虛擬聊天夥伴（VRM Chat Widget）、AI 需求顧問（codex-forge）
+  - 只換牌桌上的卡名（`src/pages/home/content/cards.ts` 的 `CARD_NAMES`）；簡易介紹標出原名，專案頁與 GitHub 維持原名
+
 ### 🙋 自介頁取代經典版 🔄（2026-12-22 開始）
 
 - ✅ 經典版下架連結（Rex 2026-12-22 指示）：移除英雄卡、404 頁、sitemap 的連結與 README 介紹；程式碼與 `/classic`、`/styles/finalist` 路由保留，之後再決定要不要刪

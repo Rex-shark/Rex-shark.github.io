@@ -191,7 +191,9 @@ function ProjectBrief({ card }: { card: Extract<CardData, { kind: 'project' }> }
         ))}
       </div>
 
-      <p className="mt-3 text-[15px] leading-7">{p.desc}</p>
+      {/* 卡名是牌桌專用的，標出專案原名才對得上完整介紹與 GitHub */}
+      {p.title !== cardTitle(card) && <p className="mt-4 text-lg leading-7 font-bold tracking-[-0.02em]">{p.title}</p>}
+      <p className={`text-[15px] leading-7 ${p.title === cardTitle(card) ? 'mt-3' : 'mt-1'}`}>{p.desc}</p>
 
       <ul className="mt-4 space-y-2 text-[15px] leading-6 text-deck-muted">
         {b.points.map((t) => (
