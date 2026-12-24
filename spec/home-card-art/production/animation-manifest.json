@@ -117,6 +117,18 @@
       ],
       "holdMs": 6630,
       "motionMs": 160
+    },
+    {
+      "slug": "blue-magpie-tts",
+      "region": [
+        300,
+        234,
+        200,
+        114
+      ],
+      "holdMs": 6900,
+      "motionMs": 160,
+      "prompt": "Use case: precise-object-edit. Asset type: second animation frame for a subtle blink in a game card. Input image is the EDIT TARGET. Return exactly the same full 5:7 portrait image, same canvas, framing, pixel-aligned character pose, background, props, colors and lighting. Change ONLY the bird's TWO golden-yellow eyes: both are gently fully closed for a natural happy blink, each drawn as one curved closed-eyelid stroke in soft lavender-grey so it stays readable against the black head, with the eye area filled by the same black head plumage. Keep the lavender eyebrow marks, open red beak, tongue, head shape and feathers identical. Do not move ANYTHING, no new details, no text, no reframing. This must cut directly against the input as an animation without camera jumps. Preserve the complete empty bottom area."
     }
   ]
 }

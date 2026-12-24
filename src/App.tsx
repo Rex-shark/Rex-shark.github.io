@@ -49,6 +49,7 @@ const Finalist = lazy(() => import('@/pages/styles/Finalist'))
 const ThreadsBot = lazy(() => import('@/pages/projects/ThreadsBot'))
 const AiChatroom = lazy(() => import('@/pages/projects/AiChatroom'))
 const RpgmakerCharacterForge = lazy(() => import('@/pages/projects/RpgmakerCharacterForge'))
+const BlueMagpieTts = lazy(() => import('@/pages/projects/BlueMagpieTts'))
 const Drama3 = lazy(() => import('@/pages/projects/Drama3'))
 const FishingWork = lazy(() => import('@/pages/projects/FishingWork'))
 const PokemonAgentPets = lazy(() => import('@/pages/projects/PokemonAgentPets'))
@@ -105,6 +106,7 @@ function App() {
         <Route path="/projects/fishing-work" element={<FishingWork />} />
         <Route path="/projects/pokemon-agent-pets" element={<PokemonAgentPets />} />
         <Route path="/projects/vrm-chat-widget" element={<VrmChatWidget />} />
+        <Route path="/projects/blue-magpie-tts" element={<BlueMagpieTts />} />
         <Route path="/projects/codex-forge" element={<CodexForge />} />
         <Route path="/templates" element={<Suspense fallback={null}><TemplatesHome /></Suspense>} />
         <Route path="/templates/:template" element={<Suspense fallback={null}><TemplateViewer /></Suspense>} />

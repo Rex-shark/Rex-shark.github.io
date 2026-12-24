@@ -168,6 +168,14 @@ export const projects: Project[] = [
     href: 'https://github.com/Rex-shark/vrm-chat-widget',
     to: '/projects/vrm-chat-widget',
   },
+  {
+    slug: 'blue-magpie-tts',
+    title: '藍鵲工作台',
+    desc: '讓 Mac 說台灣華語和台語的語音工作台：每個字先標出模型要唸的注音，點字就能改讀音、重音與停頓，也能用一句話描述聲音或複製聲音。語音在本機產生，不會上傳；模型為 OpenFormosa 的 BlueMagpie-TTS V2。',
+    tags: ['台語 TTS', 'MLX', 'FastAPI'],
+    href: 'https://github.com/Rex-shark/blue-magpie-tts',
+    to: '/projects/blue-magpie-tts',
+  },
 ]
 
 /** 私人專案：repo 不公開，沒有 GitHub 連結，只有站內介紹頁 */

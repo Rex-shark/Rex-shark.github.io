@@ -8,6 +8,7 @@ import dramaArt from '../assets/cards/chibi/drama-3.webp'
 import fishingArt from '../assets/cards/chibi/fishing-work.webp'
 import petsArt from '../assets/cards/chibi/pokemon-agent-pets.webp'
 import vrmArt from '../assets/cards/chibi/vrm-chat-widget.webp'
+import blueMagpieArt from '../assets/cards/chibi/blue-magpie-tts.webp'
 import codexForgeArt from '../assets/cards/chibi/codex-forge.webp'
 
 export interface CardArt {
@@ -43,6 +44,8 @@ const ART: Record<string, CardArt> = {
   'pokemon-agent-pets': { image: petsArt },
   // 從右側視窗傳送門朝左跨出的虛擬角色，揮手並以聲波回應
   'vrm-chat-widget': { image: vrmArt },
+  // 台灣藍鵲本尊朝右唸稿，長尾往左下收，聲波帶出兩張空白字卡
+  'blue-magpie-tts': { image: blueMagpieArt },
   // 左側策士朝右操作原型圖板，把對話轉成可操作畫面
   'codex-forge': { image: codexForgeArt },
 }
@@ -104,6 +107,7 @@ const CARD_NAMES: Record<string, string> = {
   'fishing-work': '上班摸魚遊戲廳',
   'pokemon-agent-pets': '寶可夢 Agent 牧場',
   'vrm-chat-widget': '3D 虛擬聊天夥伴',
+  'blue-magpie-tts': '台灣藍鵲播音員',
   'codex-forge': 'AI 需求顧問',
 }
 

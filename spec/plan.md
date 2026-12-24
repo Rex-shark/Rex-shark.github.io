@@ -45,6 +45,7 @@ Rex 的個人網站（`rex-shark.github.io`）。**首頁 `/` 是撲克牌桌**�
 /projects/pokemon-agent-pets            → 寶可夢牧場 Agent showcase
 /projects/codex-forge                   → codex-forge showcase（私人專案，無 repo 連結）
 /projects/vrm-chat-widget               → VRM Chat Widget showcase
+/projects/blue-magpie-tts               → 藍鵲工作台 showcase
 /templates                              → 設計範本總覽（lazy 載入；首頁導覽列「設計範本」進入）
 /templates/<template>?style=&device=    → 版型展示（dashboard、shop、corporate、landing；kit 為隱藏的元件總覽）
 ```
@@ -115,7 +116,7 @@ public/
 
 ## 精選專案
 
-9 個專案（8 個公開＋1 個私人），全部呈現在首頁專案區塊；23 個風格頁只列有 repo 的 8 個公開專案（`projects`），首頁讀 `featuredProjects`（含 `privateProjects`）。**已移除「系統分析設計教學」、「Spring Boot API 範例」與「Claude Code 原始碼研究」**（Spring Boot API 範例 2026-09、Claude Code 原始碼研究 2026-10 連同 showcase 頁、路由一併移除）。
+10 個專案（9 個公開＋1 個私人），全部呈現在首頁專案區塊；23 個風格頁只列有 repo 的 9 個公開專案（`projects`），首頁讀 `featuredProjects`（含 `privateProjects`）。**已移除「系統分析設計教學」、「Spring Boot API 範例」與「Claude Code 原始碼研究」**（Spring Boot API 範例 2026-09、Claude Code 原始碼研究 2026-10 連同 showcase 頁、路由一併移除）。
 
 | 專案 | 卡片描述 | 點擊行為 | Showcase 頁 | 狀態 |
 |------|----------|----------|-------------|------|
@@ -128,6 +129,7 @@ public/
 | **寶可夢牧場 Agent** | 讓 AI agent 的工作狀態看得見的 3D 桌寵：每個 Claude Code／Codex session 認養一隻寶可夢。 | 進入 `/projects/pokemon-agent-pets` | ✅ 已有 | ✅ 完成（repo 待公開） |
 | **codex-forge** 🔒 | 把 AI 技術顧問接進需求討論群聊：擁有者 @小助手Lumi，Codex CLI 讀完整段討論與附件回覆；另有 Claude Code 驅動的 Live2D 貓。 | 進入 `/projects/codex-forge`（卡片顯示「私人專案」，不放 repo 連結） | ✅ 已有 | ✅ 完成（私人專案） |
 | **VRM Chat Widget** | 會聊天、會說話、有表情的 3D 虛擬角色：本機 Ollama 對話、TTS 語音與對嘴、whisper.cpp 語音輸入；舞台版與可嵌入網頁的泡泡版。 | 進入 `/projects/vrm-chat-widget` | ✅ 已有 | ✅ 完成 |
+| **藍鵲工作台** | 讓 Mac 說台灣華語和台語的語音工作台：每個字先標出模型要唸的注音，點字就能改。 | 進入 `/projects/blue-magpie-tts` | ✅ 已有 | ✅ 完成 |
 
 ---
 
@@ -191,6 +193,7 @@ public/
 | 寶可夢牧場 Agent | `/projects/pokemon-agent-pets` | [spec/projects/pokemon-agent-pets.md](projects/pokemon-agent-pets.md) | ✅ 完成（spec + 8 張場景地圖 + 2 張有寶可夢的實景截圖 + 首頁卡片 + showcase 頁；泡泡狀態另以網頁元件重繪圖例） |
 | codex-forge 🔒 | `/projects/codex-forge` | [spec/projects/codex-forge.md](projects/codex-forge.md) | ✅ 完成（spec + 15 截圖 + 首頁卡片 + showcase 頁；私人專案不放連結；配色沿用該專案前台的「紙偶定格」） |
 | VRM Chat Widget | `/projects/vrm-chat-widget` | [spec/projects/vrm-chat-widget.md](projects/vrm-chat-widget.md) | ✅ 完成（spec + 4 截圖 + 牌桌卡（卡圖 Codex 生成）+ showcase 頁；截圖角色為 VRoid Project 的 AvatarSample_A，圖說皆註明） |
+| 藍鵲工作台 | `/projects/blue-magpie-tts` | [spec/projects/blue-magpie-tts.md](projects/blue-magpie-tts.md) | ✅ 完成（spec + 1 截圖 + 牌桌卡（卡圖 Codex 生成）+ showcase 頁；配色與字體沿用該專案，稿面可動手試改讀音） |
 
 ---
 
@@ -643,6 +646,13 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
 
 - ✅ 牌桌專案卡改用中文卡名（2026-12-24，Rex 選定）：AI 自動小編（ThreadsBot）、AI 群聊夥伴（ai-chatroom）、RPG 角色鍛造所（RPG Maker Character Forge）、AI 配音工作台（Drama 3 TTS 工作台）、上班摸魚遊戲廳（fishing-work）、寶可夢 Agent 牧場（寶可夢牧場 Agent）、3D 虛擬聊天夥伴（VRM Chat Widget）、AI 需求顧問（codex-forge）
   - 只換牌桌上的卡名（`src/pages/home/content/cards.ts` 的 `CARD_NAMES`）；簡易介紹標出原名，專案頁與 GitHub 維持原名
+
+### 🐦 新增精選專案：藍鵲工作台 ✅（2026-12-24）
+
+- ✅ `spec/projects/blue-magpie-tts.md`（取自該專案 README 與原始碼；repo 已公開）、截圖轉 WebP
+- ✅ `profile.ts`／`info.md` 新增第 10 個專案（公開專案最後一個，codex-forge 仍排最後）；經典版與 BentoGrid 配色各補一色
+- ✅ showcase 頁 `BlueMagpieTts.tsx`（非官方介面與模型來源寫在開場）、`App.tsx` 路由、`sitemap.xml`、README
+- ✅ 牌桌：卡名「台灣藍鵲播音員」、`briefs.ts` 3 個亮點；卡圖與眨眼影格由 Codex image_gen 生成（Chibi 直式，與其他卡同規格）
 
 ### 🙋 自介頁取代經典版 🔄（2026-12-22 開始）
 

@@ -101,6 +101,17 @@ export const BRIEFS: Record<string, ProjectBrief> = {
       caption: '舞台版（角色為 VRoid Project 的 AvatarSample_A）',
     },
   },
+  'blue-magpie-tts': {
+    points: [
+      '每個字先標出模型要唸的注音，唸錯按一下就能改',
+      '台語可寫漢字或台羅，還能指定十個地方的腔調',
+      '3 到 10 秒錄音就能複製聲音，不保留錄音檔',
+    ],
+    shot: {
+      image: '/projects/blue-magpie-tts/workbench.webp',
+      caption: '工作台：每個字旁邊標著注音，「次」的讀音可改用字典讀音',
+    },
+  },
   'codex-forge': {
     points: [
       '擁有者 @小助手Lumi，Codex 讀完整段討論與附件',
