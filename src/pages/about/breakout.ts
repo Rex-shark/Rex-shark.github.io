@@ -24,6 +24,8 @@ interface Ball {
   vy: number
   /** 停在底板上的剩餘秒數；0 表示飛行中 */
   wait: number
+  /** 太久沒打到磚時的保底：這一趟可以穿過職稱，直到回到底板 */
+  pierce: boolean
 }
 
 interface Options {
@@ -36,6 +38,8 @@ interface Options {
 const MIN_VERTICAL = 0.35
 /** 鍵盤放開後幾秒交還自動操作 */
 const KEY_IDLE = 4
+/** 自動操作連續幾秒沒打到磚，就讓下一球穿過職稱（手機上磚塊可能剛好被職稱擋死） */
+const STALL = 8
 
 export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
   let width = 0
@@ -52,7 +56,8 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
   let pointerX: number | null = null
   let keyDir = 0
   let keyIdle = 0
-  const balls: Ball[] = ballEls.map((b) => ({ ...b, x: 0, y: 0, vx: 0, vy: 0, wait: 0 }))
+  let sinceHit = 0
+  const balls: Ball[] = ballEls.map((b) => ({ ...b, x: 0, y: 0, vx: 0, vy: 0, wait: 0, pierce: false }))
 
   function rectOf(el: HTMLElement): Rect {
     // 用版面座標（offset*）而不是 getBoundingClientRect：磚塊消失時的縮放不會影響量測
@@ -73,7 +78,8 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
     paddleW = paddle.offsetWidth
     paddleY = height - 28
     // 刻意放慢：訪客要來得及讀完技能，也呼應「慢慢被取代」
-    speed = Math.min(120, Math.max(95, width * 0.12))
+    // 手機版面窄但很高，球要飛得遠，所以也看高度
+    speed = Math.min(120, Math.max(95, width * 0.12, height * 0.15))
 
     const alive = new Map(bricks.map((b) => [b.el, b.alive]))
     bricks = [...arena.querySelectorAll<HTMLElement>('[data-brick]')].map((el) => ({ ...rectOf(el), el, alive: alive.get(el) ?? true }))
@@ -115,8 +121,24 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
 
   const manual = () => pointerX !== null || keyDir !== 0 || keyIdle > 0
 
+  /** 從球的位置直飛到磚塊中心，途中會不會撞到職稱 */
+  function reachable(b: Ball, k: Rect) {
+    const dx = (k.l + k.r) / 2 - b.x
+    const dy = (k.t + k.b) / 2 - b.y
+    const steps = Math.ceil(Math.hypot(dx, dy) / 8)
+    for (let i = 1; i < steps; i++) {
+      const x = b.x + (dx * i) / steps
+      const y = b.y + (dy * i) / steps
+      for (const s of solids) {
+        if (Math.hypot(x - Math.max(s.l, Math.min(x, s.r)), y - Math.max(s.t, Math.min(y, s.b))) < radius) return false
+      }
+    }
+    return true
+  }
+
   /** 從底板送出：自動時瞄準隨機一塊剩下的磚，手動時依擊中底板的位置決定角度 */
   function serve(b: Ball) {
+    b.pierce = false
     if (manual()) {
       const offset = Math.max(-1, Math.min(1, (b.x - paddleX) / (paddleW / 2)))
       const angle = offset * 1.05 + (Math.random() - 0.5) * 0.1
@@ -124,7 +146,11 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
       return
     }
     const left = bricks.filter((k) => k.alive)
-    const target = left[Math.floor(Math.random() * left.length)]
+    // 優先選沒被職稱擋住的，否則最後幾塊會一直打不到
+    const open = left.filter((k) => reachable(b, k))
+    const pool = open.length ? open : left
+    b.pierce = left.length > 0 && sinceHit > STALL
+    const target = pool[Math.floor(Math.random() * pool.length)]
     if (target) aim(b, (target.l + target.r) / 2 - b.x, Math.min(-1, (target.t + target.b) / 2 - b.y))
     else aim(b, (Math.random() - 0.5) * 2.4, -1)
   }
@@ -186,10 +212,11 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
       return
     }
 
-    for (const s of solids) if (bounce(b, s)) return
+    if (!b.pierce) for (const s of solids) if (bounce(b, s)) return
     for (const k of bricks) {
       if (!k.alive || !bounce(b, k)) continue
       k.alive = false
+      sinceHit = 0
       k.el.style.setProperty('--hit', b.color)
       k.el.dataset.gone = ''
       return
@@ -220,6 +247,7 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
     const dt = Math.min(0.033, (now - last) / 1000)
     last = now
     movePaddle(dt)
+    sinceHit += dt
     // 切成小步，球速再快也不會穿過磚塊
     const steps = Math.max(1, Math.ceil((speed * dt) / 4))
     for (const b of balls) {
@@ -239,6 +267,7 @@ export function createBreakout({ arena, paddle, balls: ballEls }: Options) {
   }
 
   function reset() {
+    sinceHit = 0
     for (const k of bricks) {
       k.alive = true
       delete k.el.dataset.gone
