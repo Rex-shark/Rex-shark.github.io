@@ -47,7 +47,7 @@ route: /projects/threads-bot
   post_publish_log (DB)
 ```
 
-三個階段彼此解耦，皆可獨立透過 REST API 手動觸發或排程執行：
+三個階段彼此解耦，皆可獨立透過 REST API 手動觸發；爬蟲與 AI 改寫另可排程執行，發文只有手動觸發：
 
 1. **爬蟲階段**：定時抓取自由時報、TechCrunch 新聞，去重後寫入 `crawl_article`（PENDING）。
 2. **AI 改寫階段**：取出 PENDING 文章丟給 Ollama，依 Prompt 改寫為 Threads 風格貼文（500 字內），結果寫入 `ai_generated_post`（DRAFT）。
@@ -234,16 +234,13 @@ route: /projects/threads-bot
 | 1 | `img/發文成果圖.PNG` | `hero-threads-post.webp` | ⭐ Hero 旁或頁尾「成果」區塊 | 手機豎版 Threads 實際貼文，最強成果證明 |
 | 2 | `img/ollama回應.png` | `ollama-response.webp` | 「本地 LLM 文章改寫」功能卡片旁 | 終端機 `curl /api/generate` 回應截圖 |
 | 3 | `img/DB資料圖.png` | `db-records.webp` | 「資料模型摘要」段落 | `crawl_article` 表實際資料列 |
-| 4 | `img/流程圖.md` | （直接內嵌 mermaid） | Overview / 流程區塊 | 見下方「架構流程圖」 |
+| 4 | ThreadsBot 專案的 `spec/img/threadsbot-flow-light.drawio.svg` | `architecture-flow.svg` | 「系統架構」區塊 | 見下方「系統流程圖」 |
 
-### 架構流程圖（mermaid 已提供）
+### 系統流程圖
 
-完整定義見 [`img/流程圖.md`](./img/流程圖.md)。subagent 在頁面渲染時有兩個選擇：
+`public/projects/threads-bot/architecture-flow.svg`，2026-12-29 換成重繪版（橫式、淺色）。來源是 ThreadsBot 專案的 `spec/img/threadsbot-flow-light.drawio.svg`，原檔直接複製，可用 draw.io 開啟修改；要更新時改原專案那份再複製過來。
 
-- **選項 A（推薦）**：用 [`mermaid`](https://www.npmjs.com/package/mermaid) npm 套件動態渲染（已能掌握 dark mode、響應式）。
-- **選項 B**：用 mermaid CLI 預先轉成 SVG 放入 `public/projects/threads-bot/architecture-flow.svg`，頁面以 `<img>` 引用（建置簡單，不增加 bundle）。
-
-**建議走選項 B**：本網站只有這一處流程圖，引入 mermaid runtime 不划算，產靜態 SVG 即可。
+頁面以 `<img>` 引用；手機保留最小寬度，在框內左右滑。
 
 ### 截圖樣式建議
 

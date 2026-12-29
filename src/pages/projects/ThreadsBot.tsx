@@ -272,15 +272,23 @@ export default function ThreadsBot() {
         <div className="max-w-5xl mx-auto">
           <h2 className="text-2xl font-bold text-slate-900 mb-2">系統架構</h2>
           <p className="text-slate-500 text-sm mb-8">
-            爬蟲 → AI 改寫 → 發文，三階段透過 PostgreSQL 解耦，可獨立觸發或排程執行
+            爬蟲 → AI 改寫 → 發文，三階段透過 PostgreSQL 解耦，都能獨立觸發；爬蟲與改寫可排程，發文由手動 API 觸發
           </p>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 overflow-x-auto">
+          {/* 橫式流程圖：手機維持可讀的寬度，在框內左右滑 */}
+          <div
+            role="group"
+            aria-label="系統流程圖，可左右捲動"
+            tabIndex={0}
+            className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-indigo-500"
+          >
             <img
+              width={961}
+              height={445}
               loading="lazy"
               decoding="async"
               src="/projects/threads-bot/architecture-flow.svg"
-              alt="ThreadsBot 系統架構流程圖"
-              className="mx-auto max-w-full h-auto"
+              alt="ThreadsBot 系統流程圖：爬蟲服務抓取自由時報與 TechCrunch 新聞，存入 crawl_article；AI 改寫服務讀取 PENDING 文章，透過本機 Ollama 改寫後存入 ai_generated_post；發文服務讀取 DRAFT 貼文發布到 Threads，並將結果寫入 post_publish_log。"
+              className="mx-auto h-auto w-full max-w-[961px] min-w-[760px]"
             />
           </div>
         </div>

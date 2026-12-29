@@ -654,6 +654,11 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
 - ✅ showcase 頁 `BlueMagpieTts.tsx`（非官方介面與模型來源寫在開場）、`App.tsx` 路由、`sitemap.xml`、README
 - ✅ 牌桌：卡名「台灣藍鵲播音員」、`briefs.ts` 3 個亮點；卡圖與眨眼影格由 Codex image_gen 生成（Chibi 直式，與其他卡同規格）
 
+### 🧵 ThreadsBot 流程圖換新 ✅（2026-12-29，Rex 指示）
+
+- ✅ 介紹頁的系統流程圖換成 ThreadsBot 專案重繪的橫式版本（draw.io SVG，淺色）；手機可在框內左右滑
+- ✅ 更正說明：只有爬蟲與 AI 改寫能排程，發文僅手動 API
+
 ### 💬 AI 群聊夥伴換成 lumi-chat-room ✅（2026-12-29，Rex 指示）
 
 - ✅ 牌桌卡「AI 群聊夥伴」的內容由舊專案 ai-chatroom 換成重寫後的 lumi-chat-room（公開 repo `Rex-shark/lumi-chat-room-public`）；卡名與卡圖沿用
