@@ -35,15 +35,15 @@ export const BRIEFS: Record<string, ProjectBrief> = {
     ],
     shot: { image: '/projects/threads-bot/hero-threads-post.webp', caption: 'Threads 實際發文成果' },
   },
-  'ai-chatroom': {
+  'lumi-chat-room': {
     points: [
-      'AI 是群組成員：逐則自主判斷要回應還是沉默',
-      '聊到換地方時自己換場，本機 ComfyUI 生成背景',
-      '一對一用 SSE、多人房用 WebSocket／STOMP',
+      'Lumi 一次看完大家剛說的話，再決定要不要開口',
+      '劇情換了地方就換場景，背景圖由本機 ComfyUI 畫',
+      '動態形象會看向滑鼠、換表情，嘴巴跟著語音開合',
     ],
     shot: {
-      image: '/projects/ai-chatroom/scene-room-festival.webp',
-      caption: '多人房實況：Lumi 換到「海邊的夏日祭典」，背景為 ComfyUI 生成',
+      image: '/projects/lumi-chat-room/room.webp',
+      caption: '房間主畫面：海邊夕陽的場景，Lumi 在右邊',
     },
   },
   'rpgmaker-character-forge': {

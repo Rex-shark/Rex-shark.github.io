@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router'
 import Home from '@/pages/home/Home'
 import { titleFor } from '@/lib/pageTitle'
 
@@ -47,7 +47,7 @@ const GlassmorphismPink = lazy(() => import('@/pages/styles/GlassmorphismPink'))
 const SoftUiPro = lazy(() => import('@/pages/styles/SoftUiPro'))
 const Finalist = lazy(() => import('@/pages/styles/Finalist'))
 const ThreadsBot = lazy(() => import('@/pages/projects/ThreadsBot'))
-const AiChatroom = lazy(() => import('@/pages/projects/AiChatroom'))
+const LumiChatRoom = lazy(() => import('@/pages/projects/LumiChatRoom'))
 const RpgmakerCharacterForge = lazy(() => import('@/pages/projects/RpgmakerCharacterForge'))
 const BlueMagpieTts = lazy(() => import('@/pages/projects/BlueMagpieTts'))
 const Drama3 = lazy(() => import('@/pages/projects/Drama3'))
@@ -100,7 +100,9 @@ function App() {
         <Route path="/styles/soft-ui-pro" element={<SoftUiPro />} />
         <Route path="/styles/finalist" element={<Finalist />} />
         <Route path="/projects/threads-bot" element={<ThreadsBot />} />
-        <Route path="/projects/ai-chatroom" element={<AiChatroom />} />
+        <Route path="/projects/lumi-chat-room" element={<LumiChatRoom />} />
+        {/* 舊專案 ai-chatroom 已由 lumi-chat-room 取代，舊網址轉過去 */}
+        <Route path="/projects/ai-chatroom" element={<Navigate to="/projects/lumi-chat-room" replace />} />
         <Route path="/projects/rpgmaker-character-forge" element={<RpgmakerCharacterForge />} />
         <Route path="/projects/drama-3" element={<Drama3 />} />
         <Route path="/projects/fishing-work" element={<FishingWork />} />

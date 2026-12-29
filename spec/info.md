@@ -96,7 +96,7 @@
 |---|---|---|---|---|
 | 個人網站 | 個人網站（即本站）：首頁是可以玩的撲克牌桌，另收錄 23 種設計風格實驗。 | React / TypeScript / Tailwind CSS | [Rex-shark.github.io](https://github.com/Rex-shark/Rex-shark.github.io) | `/gallery` |
 | ThreadsBot | 本地 LLM 自動爬新聞、改寫成 Threads 貼文。Spring Boot 3 + Spring AI + Ollama，零 API 成本。 | Java / Spring AI / Ollama | [ThreadsBot](https://github.com/Rex-shark/ThreadsBot) | `/projects/threads-bot` |
-| ai-chatroom | 真人與 AI 夥伴 Lumi 同房即時聊天，AI 以群組成員身分自主判斷回應或沉默，還會自己換場並生成背景圖。 | Spring AI / WebSocket / React 19 | [ai-chatroom](https://github.com/Rex-shark/ai-chatroom) | `/projects/ai-chatroom` |
+| lumi-chat-room | 真人與 AI 夥伴 Lumi 同房即時聊天，她自己判斷要不要開口，會附上情緒圖、跟著劇情換場景，也能把話唸出來。預設用本機模型，對話關房就刪除。Spring Boot 4 + Spring AI 2 + WebSocket/STOMP。 | Spring AI / WebSocket / React 19 | [lumi-chat-room-public](https://github.com/Rex-shark/lumi-chat-room-public) | `/projects/lumi-chat-room` |
 | RPG Maker Character Forge | 一張行走圖生出整套 RPG Maker 角色素材（立繪 / 16 表情 face / 敵人戰鬥圖）。 | Python / ComfyUI / Codex Agent | [rpgmaker-character-forge](https://github.com/Rex-shark/rpgmaker-character-forge) | `/projects/rpgmaker-character-forge` |
 | Drama 3 TTS 工作台 | 在 Apple Silicon Mac 上離線操作 Fish Audio Drama 3 語音模型：多角色劇本、聲音複製、表演標籤、串流播放。 | Python / FastAPI / MLX | [drama-3](https://github.com/Rex-shark/drama-3) | `/projects/drama-3` |
 | fishing-work | 偽裝成 VS Code、簡報、Meet、Excel 的區網遊戲平台；繪圖比賽由本機 AI 當評審（Clef 看圖打分、gemma4 寫評語）。 | Ollama / Vision AI / Socket.IO | [fishing-work](https://github.com/Rex-shark/fishing-work) | `/projects/fishing-work` |

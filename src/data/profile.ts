@@ -121,12 +121,12 @@ export const projects: Project[] = [
     to: '/projects/threads-bot',
   },
   {
-    slug: 'ai-chatroom',
-    title: 'ai-chatroom',
-    desc: '真人與 AI 夥伴 Lumi 🐾 同房即時聊天，AI 以群組成員身分自主判斷回應或沉默，還會自己換場並用 ComfyUI 生成背景圖。Spring Boot 3 + Spring AI + WebSocket/STOMP。',
+    slug: 'lumi-chat-room',
+    title: 'lumi-chat-room',
+    desc: '真人與 AI 夥伴 Lumi 同房即時聊天，她自己判斷要不要開口，會附上情緒圖、跟著劇情換場景，也能把話唸出來。預設用本機模型，對話關房就刪除。Spring Boot 4 + Spring AI 2 + WebSocket/STOMP。',
     tags: ['Spring AI', 'WebSocket', 'React 19'],
-    href: 'https://github.com/Rex-shark/ai-chatroom',
-    to: '/projects/ai-chatroom',
+    href: 'https://github.com/Rex-shark/lumi-chat-room-public',
+    to: '/projects/lumi-chat-room',
   },
   {
     slug: 'rpgmaker-character-forge',

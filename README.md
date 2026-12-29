@@ -13,7 +13,7 @@ Rex 的 GitHub Pages 個人網站，部署於 [rex-shark.github.io](https://rex-
 - **首頁**（`/`）：撲克牌桌，手牌是自介卡與精選專案卡；點場上的卡看簡易介紹，再進完整介紹頁
 - **自介**（`/about`）：職稱與技能（打磚塊）、學歷、聯絡方式
 - **設計實驗室**（`/gallery`）：23 種設計風格的首頁實作
-- **精選專案 showcase**（`/projects/<slug>`）：ThreadsBot、ai-chatroom、RPG Maker Character Forge、Drama 3 TTS 工作台、fishing-work、寶可夢牧場 Agent、VRM Chat Widget、藍鵲工作台、codex-forge（私人專案，只有介紹頁）
+- **精選專案 showcase**（`/projects/<slug>`）：ThreadsBot、lumi-chat-room、RPG Maker Character Forge、Drama 3 TTS 工作台、fishing-work、寶可夢牧場 Agent、VRM Chat Widget、藍鵲工作台、codex-forge（私人專案，只有介紹頁）
 - **規劃中**：`/blog` 技術文章（詳見 [spec/plan.md](spec/plan.md)）
 
 ## 技術

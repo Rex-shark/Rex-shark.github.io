@@ -2,7 +2,7 @@ import { featuredProjects, profile, projects, type PrivateProject, type Project 
 import { BRIEFS } from './briefs'
 import templatesArt from '../assets/cards/chibi/templates.webp'
 import threadsArt from '../assets/cards/chibi/threads-bot.webp'
-import chatroomArt from '../assets/cards/chibi/ai-chatroom.webp'
+import chatroomArt from '../assets/cards/chibi/lumi-chat-room.webp'
 import forgeArt from '../assets/cards/chibi/rpgmaker-character-forge.webp'
 import dramaArt from '../assets/cards/chibi/drama-3.webp'
 import fishingArt from '../assets/cards/chibi/fishing-work.webp'
@@ -33,7 +33,7 @@ const ART: Record<string, CardArt> = {
   // 朝左飛躍的機械信使，把新聞卷軸化為訊息紙鳥
   'threads-bot': { image: threadsArt },
   // 正面盤坐的 AI 公會夥伴，連結左右兩個隊友對話晶體
-  'ai-chatroom': { image: chatroomArt },
+  'lumi-chat-room': { image: chatroomArt },
   // 角色在左、朝右下落槌的素材鍛造師，敲出角色素材與兩種投影
   'rpgmaker-character-forge': { image: forgeArt },
   // 正面偏左、仰頭歌唱的吟遊詩人，用麥克風法杖送出聲波
@@ -101,7 +101,7 @@ export const OPENING_HAND: string[] = cards
  */
 const CARD_NAMES: Record<string, string> = {
   'threads-bot': 'AI 自動小編',
-  'ai-chatroom': 'AI 群聊夥伴',
+  'lumi-chat-room': 'AI 群聊夥伴',
   'rpgmaker-character-forge': 'RPG 角色鍛造所',
   'drama-3': 'AI 配音工作台',
   'fishing-work': '上班摸魚遊戲廳',

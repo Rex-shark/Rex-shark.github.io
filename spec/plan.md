@@ -38,7 +38,7 @@ Rex 的個人網站（`rex-shark.github.io`）。**首頁 `/` 是撲克牌桌**�
 /styles/<風格路由名>                     → 各風格首頁（23 種）
 /styles/finalist                        → 同經典版元件（向下相容，避免已分享連結失效）
 /projects/threads-bot                   → ThreadsBot showcase
-/projects/ai-chatroom                   → ai-chatroom showcase
+/projects/lumi-chat-room                → lumi-chat-room showcase（舊網址 /projects/ai-chatroom 會轉過來）
 /projects/rpgmaker-character-forge      → RPG Maker Character Forge showcase
 /projects/drama-3                       → Drama 3 TTS 工作台 showcase
 /projects/fishing-work                  → fishing-work showcase（強調 AI 應用）
@@ -62,7 +62,7 @@ src/
 │   ├── styles/                      # 23 個設計實驗風格 + Finalist.tsx（經典版首頁）
 │   └── projects/                    # 精選專案 showcase 頁
 │       ├── ThreadsBot.tsx
-│       ├── AiChatroom.tsx
+│       ├── LumiChatRoom.tsx
 │       ├── RpgmakerCharacterForge.tsx
 │       ├── Drama3.tsx
 │       ├── FishingWork.tsx
@@ -122,7 +122,7 @@ public/
 |------|----------|----------|-------------|------|
 | **個人網站** | 個人網站（即本站）：首頁是可以玩的撲克牌桌，另收錄 23 種設計風格實驗。 | 直連 `/gallery` 觀賞其他 23 種風格 | 不做（網站本身即作品） | ✅ 完成 |
 | **ThreadsBot** | 本地 LLM 自動爬新聞、改寫成 Threads 貼文，Spring Boot 3 + Spring AI + Ollama，零 API 成本。 | 進入 `/projects/threads-bot` | ✅ 已有 | ✅ 完成 |
-| **ai-chatroom** | 真人與 AI 夥伴 Lumi 🐾 同房即時聊天，AI 以群組成員身分自主判斷回應或沉默，還會自己換場並生成背景圖。 | 進入 `/projects/ai-chatroom` | ✅ 已有 | ✅ 完成 |
+| **lumi-chat-room** | 真人與 AI 夥伴 Lumi 同房即時聊天，她自己判斷要不要開口，會附上情緒圖、跟著劇情換場景，也能把話唸出來。 | 進入 `/projects/lumi-chat-room` | ✅ 已有 | ✅ 完成 |
 | **RPG Maker Character Forge** | 一張行走圖生出整套 RPG Maker 角色素材（立繪 / 16 表情 face / 敵人戰鬥圖），Codex Agent + ComfyUI。 | 進入 `/projects/rpgmaker-character-forge` | ✅ 已有 | ✅ 完成 |
 | **Drama 3 TTS 工作台** | 在 Apple Silicon Mac 上離線操作 Fish Audio Drama 3 語音模型：多角色劇本、聲音複製、表演標籤、串流播放。 | 進入 `/projects/drama-3` | ✅ 已有 | ✅ 完成 |
 | **fishing-work** | 偽裝成 VS Code、簡報、Meet、Excel 的區網遊戲平台；繪圖比賽由本機 AI 當評審（Clef 看圖打分、gemma4 寫評語）。 | 進入 `/projects/fishing-work` | ✅ 已有 | ✅ 完成（repo 待公開） |
@@ -186,7 +186,7 @@ public/
 | 專案 | 路由 | 資料來源 | 狀態 |
 |------|------|----------|------|
 | ThreadsBot | `/projects/threads-bot` | [spec/projects/threads-bot.md](projects/threads-bot.md) | ✅ 完成 |
-| ai-chatroom | `/projects/ai-chatroom` | [spec/projects/ai-chatroom.md](projects/ai-chatroom.md) | ✅ 完成（spec + 8 截圖 + 首頁卡片 + showcase 頁；2026-10-19 依 README 更新） |
+| lumi-chat-room | `/projects/lumi-chat-room` | [spec/projects/lumi-chat-room.md](projects/lumi-chat-room.md) | ✅ 完成（2026-12-29 取代 ai-chatroom；spec + 5 截圖 + 首頁卡片 + showcase 頁；配色沿用該專案的「Lumi Soft」） |
 | RPG Maker Character Forge | `/projects/rpgmaker-character-forge` | [spec/projects/rpgmaker-character-forge.md](projects/rpgmaker-character-forge.md) | ✅ 完成（spec + 3 截圖 + 首頁卡片 + showcase 頁） |
 | Drama 3 TTS 工作台 | `/projects/drama-3` | [spec/projects/drama-3.md](projects/drama-3.md) | ✅ 完成（spec + 2 截圖 + 首頁卡片 + showcase 頁；配色沿用該專案的「紙張與墨」） |
 | fishing-work | `/projects/fishing-work` | [spec/projects/fishing-work.md](projects/fishing-work.md) | ✅ 完成（spec + 9 截圖 + 首頁卡片 + showcase 頁；頁面主軸為 AI 應用；配色沿用該專案的 VS Code Dark+） |
@@ -363,7 +363,7 @@ CLAUDE.md 與 subagent 是專案早期寫的，內容冗長且互相重複。改
 - ✅ 新增「自動情境生圖」：Lumi 呼叫 `changeScene` 換場、本機 ComfyUI 生成全房共享背景（showcase 頁新增區塊 + 3 張新圖，Hero 改用新截圖）
 - ✅ 情緒圖庫 89 → 109 張、15 → 16 種情緒；`sendLumiImage`、`/api/v1/lumi-images/**`；STOMP 補 `SCENE_*` 事件
 - ✅ 修正：多人房不使用 `ChatMemory`（每次自 Redis 取最近 K 則歷史），原頁面寫「記憶以 roomCode 隔離」有誤
-- ⬜ 重拍 4 張舊截圖（`ai-bubble`、`room-chat`、`rooms-lobby`、`luna-emotion-image`，畫面仍是 Luna 🌙），目前頁面以圖說註明「攝於更名前」
+- ❌ 重拍 4 張舊截圖（2026-12-29 專案由 lumi-chat-room 取代，不再需要；`ai-bubble`、`room-chat`、`rooms-lobby`、`luna-emotion-image`，畫面仍是 Luna 🌙），目前頁面以圖說註明「攝於更名前」
 
 ### 🐟 新增精選專案：fishing-work、寶可夢牧場 Agent ✅（2026-11-17）
 
@@ -644,7 +644,7 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
   - ✅ 變體風格名稱的數字改羅馬數字（2026-11-24，Rex 指示）：「玻璃態 2」「企業專業 2」→「玻璃態 Ⅱ」「企業專業 Ⅱ」（風格檔 `name`、DESIGN.md、README）；slug `glass2`／`enterprise2` 與網址參數不變
   - ✅ commit（2026-11-24，Rex 指示；與牌桌「UI 設計試衣間」卡一起進版控，push 由 Rex 執行）
 
-- ✅ 牌桌專案卡改用中文卡名（2026-12-24，Rex 選定）：AI 自動小編（ThreadsBot）、AI 群聊夥伴（ai-chatroom）、RPG 角色鍛造所（RPG Maker Character Forge）、AI 配音工作台（Drama 3 TTS 工作台）、上班摸魚遊戲廳（fishing-work）、寶可夢 Agent 牧場（寶可夢牧場 Agent）、3D 虛擬聊天夥伴（VRM Chat Widget）、AI 需求顧問（codex-forge）
+- ✅ 牌桌專案卡改用中文卡名（2026-12-24，Rex 選定）：AI 自動小編（ThreadsBot）、AI 群聊夥伴（ai-chatroom，2026-12-29 起為 lumi-chat-room）、RPG 角色鍛造所（RPG Maker Character Forge）、AI 配音工作台（Drama 3 TTS 工作台）、上班摸魚遊戲廳（fishing-work）、寶可夢 Agent 牧場（寶可夢牧場 Agent）、3D 虛擬聊天夥伴（VRM Chat Widget）、AI 需求顧問（codex-forge）
   - 只換牌桌上的卡名（`src/pages/home/content/cards.ts` 的 `CARD_NAMES`）；簡易介紹標出原名，專案頁與 GitHub 維持原名
 
 ### 🐦 新增精選專案：藍鵲工作台 ✅（2026-12-24）
@@ -653,6 +653,13 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
 - ✅ `profile.ts`／`info.md` 新增第 10 個專案（公開專案最後一個，codex-forge 仍排最後）；經典版與 BentoGrid 配色各補一色
 - ✅ showcase 頁 `BlueMagpieTts.tsx`（非官方介面與模型來源寫在開場）、`App.tsx` 路由、`sitemap.xml`、README
 - ✅ 牌桌：卡名「台灣藍鵲播音員」、`briefs.ts` 3 個亮點；卡圖與眨眼影格由 Codex image_gen 生成（Chibi 直式，與其他卡同規格）
+
+### 💬 AI 群聊夥伴換成 lumi-chat-room ✅（2026-12-29，Rex 指示）
+
+- ✅ 牌桌卡「AI 群聊夥伴」的內容由舊專案 ai-chatroom 換成重寫後的 lumi-chat-room（公開 repo `Rex-shark/lumi-chat-room-public`）；卡名與卡圖沿用
+- ✅ `spec/projects/lumi-chat-room.md` 依公開 repo 的 README、specs、architecture 重寫；`profile.ts`／`info.md`／`briefs.ts` 同步
+- ✅ showcase 頁重做為 `LumiChatRoom.tsx`；slug 改為 `lumi-chat-room`，舊網址 `/projects/ai-chatroom` 轉到新頁
+- ✅ 截圖改用公開 repo 的 5 張；舊截圖只留 `docs/blog/ai-chatroom.md` 草稿會用到的 5 張
 
 ### 🙋 自介頁取代經典版 🔄（2026-12-22 開始）
 
@@ -669,7 +676,7 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
 
 ### 其他待辦
 
-- ⬜ 確認既有 repo 連結：`Rex-shark/ai-chatroom` 與 `Rex-shark/ThreadsBot` 不在公開 repo 清單（2026-10-16 查詢；公開的是 `ai-chat-room`），需公開 repo 或改連結
+- ⬜ 確認既有 repo 連結：`Rex-shark/ThreadsBot` 仍是私人 repo（2026-12-29 查詢），訪客點 GitHub 會是 404，需公開 repo 或改連結（`ai-chatroom` 已換成公開的 `lumi-chat-room-public`）
 - ⬜ SwissModern 的 Hero / 聯絡區 12 欄網格未做響應式（手機有 2px 水平溢出，既有問題）
 - ⬜ HandDrawn 便利貼的「資料庫 / DevOps」圈線標題偏長會折行，可考慮縮短顯示或放寬
 
@@ -677,6 +684,6 @@ Rex 指示：showcase 頁不再顯示「已知限制 / 誠實揭露」區塊。
 - ⬜ 把 [ThreadsBot tutorial 長文](https://github.com/Rex-shark/ThreadsBot/blob/master/docs/local-llm-threads-tutorial.md) 搬成站內 `/blog/local-llm-threads-tutorial`
 - ⬜ 建 `/blog` 列表頁與文章詳情頁範本
 - ⬜ **部落格草稿**（待 `/blog` 完成後上站）：
-  - ⬜ [docs/blog/ai-chatroom.md](../docs/blog/ai-chatroom.md) — ai-chatroom 技術文（草稿；上站時補架構圖、確認 demo、調圖片路徑；**並依 2026-10 現況改寫**：角色 Luna → Lumi、圖庫 89 → 109 張 / 15 → 16 種情緒、`sendLunaImage` → `sendLumiImage`、多人房不用 `ChatMemory`、補上自動情境生圖）
+  - ⬜ （寫的是已被取代的舊專案，上站前先決定要改寫成 lumi-chat-room 還是放棄）[docs/blog/ai-chatroom.md](../docs/blog/ai-chatroom.md) — ai-chatroom 技術文（草稿；上站時補架構圖、確認 demo、調圖片路徑；**並依 2026-10 現況改寫**：角色 Luna → Lumi、圖庫 89 → 109 張 / 15 → 16 種情緒、`sendLunaImage` → `sendLumiImage`、多人房不用 `ChatMemory`、補上自動情境生圖）
 - ⬜ 加入暗色模式切換功能
 - ⬜ 效能優化（圖片壓縮、lazy loading、bundle 拆分 — 目前 750KB）

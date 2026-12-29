@@ -35,12 +35,12 @@
       "webp": "src/pages/home/assets/cards/chibi/threads-bot.webp"
     },
     {
-      "slug": "ai-chatroom",
-      "title": "ai-chatroom",
+      "slug": "lumi-chat-room",
+      "title": "lumi-chat-room",
       "direction": "正面，兩側對話環繞",
       "prompt": "Use case: illustration-story. FINAL PRODUCTION ART for a PORTRAIT collectible card, ONE image, exact width:height 5:7, requested canvas 1280x1792. MUST BE TALL PORTRAIT, not landscape, square, sheet or a framed card.\nUse the provided Chibi style sheet solely as the shared 2D style and character-identity reference. Every character is 2 to 2.2 heads tall, huge expressive head, tiny compact torso, stubby arms and legs, chunky boots; crisp colored outlines and soft cel-painted shading. Do NOT reproduce its four-panel layout. Not 3D toys, not photorealistic.\nBlue-gray fantasy-guild palette: charcoal #252A33, indigo #343C5C/#46507A, periwinkle #8AB0FF, ivory and subdued cyan magic. Natural skin, very small lavender/amber accents. Soft upper-left light. One distant faint arch in blue-gray mist, simple rock or shadow ground, no clutter.\nPORTRAIT CARD COMPOSITION OVERRIDES ANY LANDSCAPE MEASUREMENTS BELOW: reserve LOWER 38% of the tall canvas (y=62%-100%) for future card title/description/tags: only smooth dark blue-gray atmosphere there, no labels, no frames, no characters or props. Full-body chibi and all essential props fit inside x=12%-88%, y=7%-60%, including hat, boots and tools. Ground contact around y=58%; fade ground softly into empty lower section, no hard divider. Character's head centered approximately y=24%. Character and action form one bold clear cluster in upper card. The large blank lower zone is intentional for UI text, not a mistake. Outer edges stay quiet for thick card border.\nOne readable action, one iconic tool, maximum two supporting elements. Keep illustration legible at 149px card width. No words, letters, numbers, logos, card frame or watermark. Do not create nameplate or stats, the site overlays them.\nSUBJECT AND DIRECTION (preserve the stated facing/action direction, but use the PORTRAIT safe areas above instead of any position/height percentages below):\nOne original friendly CHIBI AI GUILD COMPANION, young girl with short blue-silver bob, small cat-ear hood, big kind eyes. FRONT-FACING, sitting cross-legged in center, smiling toward viewer, both small palms lifted symmetrically. Exactly TWO little floating speech crystals, one on each side, each bearing a tiny simple teammate-face silhouette without words. One soft connecting arc behind the three shapes. Friendly group communication, no screen/portal/microphone. Compact front-facing triangular composition, calm seated action distinct from standing mages.",
-      "original": "spec/home-card-art/production/portrait-png/ai-chatroom.png",
-      "webp": "src/pages/home/assets/cards/chibi/ai-chatroom.webp"
+      "original": "spec/home-card-art/production/portrait-png/lumi-chat-room.png",
+      "webp": "src/pages/home/assets/cards/chibi/lumi-chat-room.webp"
     },
     {
       "slug": "rpgmaker-character-forge",

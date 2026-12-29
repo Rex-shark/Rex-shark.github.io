@@ -43,7 +43,7 @@
 | Rex 卡牌召喚師 | 正面，出牌朝左 | [WebP](../../../src/pages/home/assets/cards/chibi/intro.webp) | [PNG](portrait-png/intro.png) |
 | UI 設計試衣間 | 角色在右，施法朝左 | [WebP](../../../src/pages/home/assets/cards/chibi/templates.webp) | [PNG](portrait-png/templates.png) |
 | ThreadsBot | 信使朝左飛躍 | [WebP](../../../src/pages/home/assets/cards/chibi/threads-bot.webp) | [PNG](portrait-png/threads-bot.png) |
-| ai-chatroom | 正面，兩側對話環繞 | [WebP](../../../src/pages/home/assets/cards/chibi/ai-chatroom.webp) | [PNG](portrait-png/ai-chatroom.png) |
+| lumi-chat-room | 正面，兩側對話環繞 | [WebP](../../../src/pages/home/assets/cards/chibi/lumi-chat-room.webp) | [PNG](portrait-png/lumi-chat-room.png) |
 | RPG Maker Character Forge | 角色在左，落槌朝右下 | [WebP](../../../src/pages/home/assets/cards/chibi/rpgmaker-character-forge.webp) | [PNG](portrait-png/rpgmaker-character-forge.png) |
 | Drama 3 TTS | 正面偏左，向上唱 | [WebP](../../../src/pages/home/assets/cards/chibi/drama-3.webp) | [PNG](portrait-png/drama-3.png) |
 | fishing-work | 向右潛行，回頭看左 | [WebP](../../../src/pages/home/assets/cards/chibi/fishing-work.webp) | [PNG](portrait-png/fishing-work.png) |
